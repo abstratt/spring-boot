@@ -66,7 +66,8 @@ public class ConfigureJavadocLinks implements Action<Javadoc> {
 			.map(JavadocLink::uri)
 			.map(URI::toString)
 			.forEach(links::add);
-		options.setLinks(links);
+		// Gradle 10: setLinks removed; add links via getLinks() list or links() varargs
+		options.getLinks().addAll(links);
 	}
 
 }

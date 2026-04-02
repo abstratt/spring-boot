@@ -83,8 +83,9 @@ public class SystemTestPlugin implements Plugin<Project> {
 		return project.getTasks().register(SYSTEM_TEST_TASK_NAME, Test.class, (task) -> {
 			task.setGroup(LifecycleBasePlugin.VERIFICATION_GROUP);
 			task.setDescription("Runs system tests.");
-			task.getTestClassesDirs().from(systemTestSourceSet.getOutput().getClassesDirs()); // Gradle 10: setTestClassesDirs removed, testClassesDirs is now ConfigurableFileCollection
-			task.getClasspath().from(systemTestSourceSet.getRuntimeClasspath()); // Gradle 10: setClasspath removed, classpath is now ConfigurableFileCollection
+			// Gradle 10: testClassesDirs and classpath are now ConfigurableFileCollection
+			task.getTestClassesDirs().from(systemTestSourceSet.getOutput().getClassesDirs());
+			task.getClasspath().from(systemTestSourceSet.getRuntimeClasspath());
 			task.shouldRunAfter(JavaPlugin.TEST_TASK_NAME);
 			if (isCi()) {
 				task.getOutputs().upToDateWhen(NEVER);

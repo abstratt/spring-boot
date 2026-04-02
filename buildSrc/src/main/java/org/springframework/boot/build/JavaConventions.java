@@ -207,7 +207,8 @@ class JavaConventions {
 	private void configureTestConventions(Project project) {
 		project.getTasks().withType(Test.class, (test) -> {
 			test.useJUnitPlatform();
-			test.setMaxHeapSize("1536M");
+			// Gradle 10: maxHeapSize is now a lazy Property<String>
+			test.getMaxHeapSize().set("1536M");
 			project.getTasks().withType(Checkstyle.class, test::mustRunAfter);
 			project.getTasks().withType(CheckFormat.class, test::mustRunAfter);
 			configureTestRetries(test);
@@ -263,13 +264,13 @@ class JavaConventions {
 	private void configureJavaConventions(Project project) {
 		project.getTasks().withType(JavaCompile.class, (compile) -> {
 			compile.doFirst((task) -> assertCompatible(compile));
-			compile.getOptions().getEncoding().set("UTF-8"); // Gradle 10: setEncoding removed, encoding is now Property<String>
+			// Gradle 10: encoding and compilerArgs are now lazy Property/ListProperty
+			compile.getOptions().getEncoding().set("UTF-8");
 			compile.getOptions().getRelease().set(RUNTIME_JAVA_VERSION);
-			// Gradle 10: getCompilerArgs() returns ListProperty<String>; merge with existing args to avoid duplicates
 			Set<String> args = new LinkedHashSet<>(compile.getOptions().getCompilerArgs().get());
 			args.addAll(List.of("-parameters", "-Werror", "-Xlint:unchecked", "-Xlint:deprecation", "-Xlint:rawtypes",
 					"-Xlint:varargs"));
-			compile.getOptions().getCompilerArgs().set(new ArrayList<>(args)); // Gradle 10: setCompilerArgs removed
+			compile.getOptions().getCompilerArgs().set(new ArrayList<>(args));
 		});
 	}
 
@@ -293,7 +294,8 @@ class JavaConventions {
 		project.getPlugins().apply(CheckstylePlugin.class);
 		CheckstyleExtension checkstyle = project.getExtensions().getByType(CheckstyleExtension.class);
 		String checkstyleToolVersion = (String) project.findProperty("checkstyleToolVersion");
-		checkstyle.getToolVersion().set(checkstyleToolVersion); // Gradle 10: setToolVersion removed, toolVersion is now Property<String>
+		// Gradle 10: toolVersion is now a lazy Property<String>
+		checkstyle.getToolVersion().set(checkstyleToolVersion);
 		checkstyle.getConfigDirectory().set(project.getRootProject().file("config/checkstyle"));
 		String version = SpringJavaFormatPlugin.class.getPackage().getImplementationVersion();
 		DependencySet checkstyleDependencies = project.getConfigurations().getByName("checkstyle").getDependencies();
