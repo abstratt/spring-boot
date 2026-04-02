@@ -90,7 +90,8 @@ public abstract class ProcessTestAot extends AbstractAot {
 			.map(File::getAbsolutePath)
 			.collect(Collectors.joining(File.pathSeparator)));
 		args.addAll(processorArgs());
-		setArgs(args);
+		// Gradle 10: args is now a lazy ListProperty<String>
+		getArgs().set(args);
 		super.exec();
 	}
 
