@@ -51,7 +51,8 @@ public abstract class ProcessAot extends AbstractAot {
 		List<String> args = new ArrayList<>();
 		args.add(getApplicationMainClass().get());
 		args.addAll(processorArgs());
-		setArgs(args);
+		// Gradle 10: args is now a lazy ListProperty<String>
+		getArgs().set(args);
 		super.exec();
 	}
 

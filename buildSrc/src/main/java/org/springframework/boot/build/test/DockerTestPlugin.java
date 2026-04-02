@@ -110,8 +110,9 @@ public class DockerTestPlugin implements Plugin<Project> {
 			task.usesService(buildService);
 			task.setGroup(LifecycleBasePlugin.VERIFICATION_GROUP);
 			task.setDescription("Runs Docker-based tests.");
-			task.setTestClassesDirs(dockerTestSourceSet.getOutput().getClassesDirs());
-			task.setClasspath(dockerTestSourceSet.getRuntimeClasspath());
+			// Gradle 10: testClassesDirs and classpath are now ConfigurableFileCollection
+			task.getTestClassesDirs().from(dockerTestSourceSet.getOutput().getClassesDirs());
+			task.getClasspath().from(dockerTestSourceSet.getRuntimeClasspath());
 			task.shouldRunAfter(JavaPlugin.TEST_TASK_NAME);
 		});
 	}

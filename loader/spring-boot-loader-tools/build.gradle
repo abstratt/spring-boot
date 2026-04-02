@@ -79,7 +79,8 @@ sourceSets {
 }
 
 tasks.named("compileJava") {
-	options.compilerArgs -= ['-Werror']
+	// Gradle 10: compilerArgs is now ListProperty<String>; -= operator not supported
+	options.compilerArgs.set(options.compilerArgs.get() - ['-Werror'])
 }
 
 plugins.withType(EclipsePlugin) {
