@@ -76,8 +76,8 @@ public class IntegrationTestPlugin implements Plugin<Project> {
 		return project.getTasks().register(INT_TEST_TASK_NAME, Test.class, (task) -> {
 			task.setGroup(LifecycleBasePlugin.VERIFICATION_GROUP);
 			task.setDescription("Runs integration tests.");
-			task.setTestClassesDirs(intTestSourceSet.getOutput().getClassesDirs());
-			task.setClasspath(intTestSourceSet.getRuntimeClasspath());
+			task.getTestClassesDirs().from(intTestSourceSet.getOutput().getClassesDirs()); // Gradle 10: setTestClassesDirs removed, testClassesDirs is now ConfigurableFileCollection
+			task.getClasspath().from(intTestSourceSet.getRuntimeClasspath()); // Gradle 10: setClasspath removed, classpath is now ConfigurableFileCollection
 			task.shouldRunAfter(JavaPlugin.TEST_TASK_NAME);
 		});
 	}

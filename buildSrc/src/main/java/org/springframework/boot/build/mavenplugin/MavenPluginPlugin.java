@@ -158,7 +158,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 	}
 
 	private void setPackaging(MavenPublication mavenPublication) {
-		mavenPublication.pom((pom) -> pom.setPackaging("maven-plugin"));
+		mavenPublication.pom((pom) -> pom.getPackaging().set("maven-plugin")); // Gradle 10: setPackaging removed, packaging is now Property<String>
 	}
 
 	private void addPopulateIntTestMavenRepositoryTask(Project project) {

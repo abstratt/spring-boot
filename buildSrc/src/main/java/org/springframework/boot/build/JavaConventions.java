@@ -263,12 +263,13 @@ class JavaConventions {
 	private void configureJavaConventions(Project project) {
 		project.getTasks().withType(JavaCompile.class, (compile) -> {
 			compile.doFirst((task) -> assertCompatible(compile));
-			compile.getOptions().setEncoding("UTF-8");
+			compile.getOptions().getEncoding().set("UTF-8"); // Gradle 10: setEncoding removed, encoding is now Property<String>
 			compile.getOptions().getRelease().set(RUNTIME_JAVA_VERSION);
-			Set<String> args = new LinkedHashSet<>(compile.getOptions().getCompilerArgs());
+			// Gradle 10: getCompilerArgs() returns ListProperty<String>; merge with existing args to avoid duplicates
+			Set<String> args = new LinkedHashSet<>(compile.getOptions().getCompilerArgs().get());
 			args.addAll(List.of("-parameters", "-Werror", "-Xlint:unchecked", "-Xlint:deprecation", "-Xlint:rawtypes",
 					"-Xlint:varargs"));
-			compile.getOptions().setCompilerArgs(new ArrayList<>(args));
+			compile.getOptions().getCompilerArgs().set(new ArrayList<>(args)); // Gradle 10: setCompilerArgs removed
 		});
 	}
 
@@ -292,7 +293,7 @@ class JavaConventions {
 		project.getPlugins().apply(CheckstylePlugin.class);
 		CheckstyleExtension checkstyle = project.getExtensions().getByType(CheckstyleExtension.class);
 		String checkstyleToolVersion = (String) project.findProperty("checkstyleToolVersion");
-		checkstyle.setToolVersion(checkstyleToolVersion);
+		checkstyle.getToolVersion().set(checkstyleToolVersion); // Gradle 10: setToolVersion removed, toolVersion is now Property<String>
 		checkstyle.getConfigDirectory().set(project.getRootProject().file("config/checkstyle"));
 		String version = SpringJavaFormatPlugin.class.getPackage().getImplementationVersion();
 		DependencySet checkstyleDependencies = project.getConfigurations().getByName("checkstyle").getDependencies();
