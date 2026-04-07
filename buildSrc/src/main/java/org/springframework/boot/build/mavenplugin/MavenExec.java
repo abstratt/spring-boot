@@ -46,7 +46,8 @@ public abstract class MavenExec extends JavaExec {
 	private final Logger logger = LoggerFactory.getLogger(MavenExec.class);
 
 	public MavenExec() {
-		setClasspath(mavenConfiguration(getProject()));
+		// Gradle 10: classpath is now a ConfigurableFileCollection
+		getClasspath().from(mavenConfiguration(getProject()));
 		args("--batch-mode");
 		getMainClass().set("org.apache.maven.cli.MavenCli");
 		getPom().set(getProjectDir().file("pom.xml"));

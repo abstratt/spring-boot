@@ -88,8 +88,9 @@ tasks.named("checkFormatMain") {
 
 tasks.named("compileJava") {
 	// Provide the project coordinates to the `GraalVmProcessor`:
-	options.compilerArgs << '-Alog4j.graalvm.groupId=org.springframework.boot'
-	options.compilerArgs << '-Alog4j.graalvm.artifactId=spring-boot-log4j'
+	// Gradle 10: compilerArgs is now ListProperty<String>; use add() instead of <<
+	options.compilerArgs.add('-Alog4j.graalvm.groupId=org.springframework.boot')
+	options.compilerArgs.add('-Alog4j.graalvm.artifactId=spring-boot-log4j')
 }
 
 plugins.withType(EclipsePlugin) {
