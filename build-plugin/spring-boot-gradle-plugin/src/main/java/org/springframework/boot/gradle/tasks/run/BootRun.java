@@ -59,14 +59,13 @@ public abstract class BootRun extends JavaExec {
 	public void sourceResources(SourceSet sourceSet) {
 		File resourcesDir = sourceSet.getOutput().getResourcesDir();
 		Set<File> srcDirs = sourceSet.getResources().getSrcDirs();
-		setClasspath(getProject().files(srcDirs, getClasspath()).filter((file) -> !file.equals(resourcesDir)));
+		getClasspath().setFrom(getProject().files(srcDirs, getClasspath().getFiles()).filter((file) -> !file.equals(resourcesDir)));
 	}
 
 	@Override
 	public void exec() {
 		if (getOptimizedLaunch().get()) {
-			setJvmArgs(getJvmArgs());
-			jvmArgs("-XX:TieredStopAtLevel=1");
+			getJvmArgs().add("-XX:TieredStopAtLevel=1");
 		}
 		if (System.console() != null) {
 			// Record that the console is available here for AnsiOutput to detect later
