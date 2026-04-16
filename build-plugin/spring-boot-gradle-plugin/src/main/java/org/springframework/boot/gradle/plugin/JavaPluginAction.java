@@ -249,16 +249,16 @@ final class JavaPluginAction implements PluginApplicationAction {
 	}
 
 	private void configureUtf8Encoding(JavaCompile compile) {
-		if (compile.getOptions().getEncoding() == null) {
-			compile.getOptions().setEncoding("UTF-8");
+		if (!compile.getOptions().getEncoding().isPresent()) {
+			compile.getOptions().getEncoding().set("UTF-8");
 		}
 	}
 
 	private void configureParametersCompilerArg(Project project) {
 		project.getTasks().withType(JavaCompile.class).configureEach((compile) -> {
-			List<String> compilerArgs = compile.getOptions().getCompilerArgs();
+			List<String> compilerArgs = compile.getOptions().getCompilerArgs().get();
 			if (!compilerArgs.contains(PARAMETERS_COMPILER_ARG)) {
-				compilerArgs.add(PARAMETERS_COMPILER_ARG);
+				compile.getOptions().getCompilerArgs().add(PARAMETERS_COMPILER_ARG);
 			}
 		});
 	}
@@ -358,7 +358,8 @@ final class JavaPluginAction implements PluginApplicationAction {
 		}
 
 		private boolean hasConfigurationProcessorOnClasspath(JavaCompile compile) {
-			Set<File> files = (compile.getOptions().getAnnotationProcessorPath() != null)
+			// annotationProcessorPath is now ConfigurableFileCollection (never null); check isEmpty() instead
+			Set<File> files = !compile.getOptions().getAnnotationProcessorPath().isEmpty()
 					? compile.getOptions().getAnnotationProcessorPath().getFiles() : compile.getClasspath().getFiles();
 			return files.stream()
 				.map(File::getName)
