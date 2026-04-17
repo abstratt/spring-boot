@@ -59,13 +59,15 @@ public abstract class BootRun extends JavaExec {
 	public void sourceResources(SourceSet sourceSet) {
 		File resourcesDir = sourceSet.getOutput().getResourcesDir();
 		Set<File> srcDirs = sourceSet.getResources().getSrcDirs();
-		setClasspath(getProject().files(srcDirs, getClasspath()).filter((file) -> !file.equals(resourcesDir)));
+		// Migrate to lazy Property API (Gradle 10)
+		getClasspath().from(getProject().files(srcDirs, getClasspath()).filter((file) -> !file.equals(resourcesDir)));
 	}
 
 	@Override
 	public void exec() {
 		if (getOptimizedLaunch().get()) {
-			setJvmArgs(getJvmArgs());
+			// Migrate to lazy Property API (Gradle 10)
+		getJvmArgs().set(getJvmArgs());
 			jvmArgs("-XX:TieredStopAtLevel=1");
 		}
 		if (System.console() != null) {

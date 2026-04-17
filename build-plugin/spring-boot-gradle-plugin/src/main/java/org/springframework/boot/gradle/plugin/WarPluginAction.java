@@ -96,7 +96,8 @@ class WarPluginAction implements PluginApplicationAction {
 				bootWar.setDescription("Assembles an executable war archive containing webapp"
 						+ " content, and the main classes and their dependencies.");
 				bootWar.providedClasspath(providedClasspath);
-				bootWar.setClasspath(classpath);
+				// Migrate to lazy Property API (Gradle 10)
+				bootWar.getClasspath().from(classpath);
 				Provider<String> manifestStartClass = project
 					.provider(() -> (String) bootWar.getManifest().getAttributes().get("Start-Class"));
 				bootWar.getMainClass()

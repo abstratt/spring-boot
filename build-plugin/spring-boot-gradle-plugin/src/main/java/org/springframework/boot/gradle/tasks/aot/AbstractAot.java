@@ -106,7 +106,8 @@ public abstract class AbstractAot extends JavaExec {
 		args.add(getClassesOutput().getAsFile().get().getAbsolutePath());
 		args.add(getGroupId().get());
 		args.add(getArtifactId().get());
-		args.addAll(super.getArgs());
+		// Migrate to lazy Property API (Gradle 10)
+		args.addAll(super.getArgs().get());
 		return args;
 	}
 

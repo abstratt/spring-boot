@@ -90,7 +90,8 @@ public abstract class ProcessTestAot extends AbstractAot {
 			.map(File::getAbsolutePath)
 			.collect(Collectors.joining(File.pathSeparator)));
 		args.addAll(processorArgs());
-		setArgs(args);
+		// Migrate to lazy Property API (Gradle 10)
+		getArgs().set(args);
 		super.exec();
 	}
 

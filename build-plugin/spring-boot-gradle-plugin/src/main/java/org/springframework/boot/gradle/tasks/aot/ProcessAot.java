@@ -51,7 +51,8 @@ public abstract class ProcessAot extends AbstractAot {
 		List<String> args = new ArrayList<>();
 		args.add(getApplicationMainClass().get());
 		args.addAll(processorArgs());
-		setArgs(args);
+		// Migrate to lazy Property API (Gradle 10)
+		getArgs().set(args);
 		super.exec();
 	}
 
