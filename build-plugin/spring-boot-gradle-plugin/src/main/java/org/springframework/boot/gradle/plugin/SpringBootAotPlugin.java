@@ -95,7 +95,7 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 		JavaPluginExtension javaPluginExtension = project.getExtensions().getByType(JavaPluginExtension.class);
 		SourceSetContainer sourceSets = javaPluginExtension.getSourceSets();
 		return sourceSets.create(newSourceSetName, (sourceSet) -> {
-			existingSourceSet.setRuntimeClasspath(existingSourceSet.getRuntimeClasspath().plus(sourceSet.getOutput()));
+			existingSourceSet.getRuntimeClasspath().set(existingSourceSet.getRuntimeClasspath().plus(sourceSet.getOutput()));
 			project.getConfigurations()
 				.getByName(sourceSet.getCompileClasspathConfigurationName())
 				.attributes((attributes) -> {
@@ -134,7 +134,7 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 				configureAotTask(project, aotSourceSet, task, resourcesOutput);
 				task.getApplicationMainClass()
 					.set(resolveMainClassName.flatMap(ResolveMainClassName::readMainClassName));
-				task.setClasspath(aotClasspath);
+				task.getClasspath().setFrom(aotClasspath);
 			});
 		aotSourceSet.getJava().srcDir(processAot.map(ProcessAot::getSourcesOutput));
 		aotSourceSet.getResources().srcDir(resourcesOutput);
@@ -214,8 +214,8 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 		TaskProvider<ProcessTestAot> processTestAot = project.getTasks()
 			.register(PROCESS_TEST_AOT_TASK_NAME, ProcessTestAot.class, (task) -> {
 				configureAotTask(project, aotTestSourceSet, task, resourcesOutput);
-				task.setClasspath(aotClasspath);
-				task.setClasspathRoots(testSourceSet.getOutput());
+				task.getClasspath().setFrom(aotClasspath);
+				task.getClasspathRoots().setFrom(testSourceSet.getOutput());
 			});
 		aotTestSourceSet.getJava().srcDir(processTestAot.map(ProcessTestAot::getSourcesOutput));
 		aotTestSourceSet.getResources().srcDir(resourcesOutput);

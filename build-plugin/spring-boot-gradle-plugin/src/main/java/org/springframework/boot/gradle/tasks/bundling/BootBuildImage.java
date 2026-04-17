@@ -84,7 +84,7 @@ public abstract class BootBuildImage extends DefaultTask {
 	private final DockerSpec docker;
 
 	public BootBuildImage() {
-		this.projectName = getProject().getName();
+		this.projectName = getProject().getName().get();
 		Project project = getProject();
 		Property<String> projectVersion = project.getObjects()
 			.property(String.class)
