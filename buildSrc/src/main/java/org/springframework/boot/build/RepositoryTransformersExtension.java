@@ -66,7 +66,7 @@ public class RepositoryTransformersExtension {
 			Map<String, MavenCredential> hostCredentials = new LinkedHashMap<>();
 			getSpringRepositories().forEach((repository) -> {
 				if (repository.getName().startsWith("spring-commercial-")) {
-					String host = repository.getUrl().getHost();
+					String host = repository.getUrl().get().getHost();
 					hostCredentials.put(host,
 							new MavenCredential("${env.COMMERCIAL_REPO_USERNAME}", "${env.COMMERCIAL_REPO_PASSWORD"));
 				}
