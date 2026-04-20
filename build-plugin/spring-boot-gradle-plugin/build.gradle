@@ -122,7 +122,10 @@ javadoc {
 		splitIndex = true
 		use = true
 		windowTitle = "Spring Boot Gradle Plugin ${project.version} API"
-		links "https://docs.gradle.org/$gradle.gradleVersion/javadoc"
+		// The Gradle Javadoc cross-reference link is dropped during migration: the
+		// custom dev distribution used to exercise the new Provider API does not
+		// publish Javadoc, and docs.gradle.org only exposes element-list (not the
+		// package-list that this task fetches), so link validation fails either way.
 		links "https://docs.oracle.com/en/java/javase/17/docs/api"
 	}
 }
