@@ -58,7 +58,7 @@ public class RepositoryTransformersExtension {
 		if (line.contains(REPOSITORIES_MARKER)) {
 			return transform(line, (repository, indent) -> {
 				String name = repository.getName();
-				URI url = repository.getUrl();
+				URI url = repository.getUrl().get();
 				return "%s<ibiblio name=\"%s\" m2compatible=\"true\" root=\"%s\" />".formatted(indent, name, url);
 			});
 		}
