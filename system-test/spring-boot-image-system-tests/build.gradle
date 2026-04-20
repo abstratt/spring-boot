@@ -38,7 +38,7 @@ systemTest {
 	if (project.hasProperty("springBootVersion")) {
 		systemProperty "springBootVersion", project.properties["springBootVersion"]
 	} else {
-		systemProperty "springBootVersion", project.getVersion().get()
+		systemProperty "springBootVersion", project.getVersion().toString()
 	}
 }
 
