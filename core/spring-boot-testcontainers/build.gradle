@@ -59,7 +59,7 @@ dependencies {
 }
 
 dockerTest {
-	jvmArgs += "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED"
+	jvmArgs.add("--add-opens=java.base/java.util.concurrent=ALL-UNNAMED")
 }
 
 tasks.named("compileTestJava") {
