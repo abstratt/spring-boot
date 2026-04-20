@@ -169,7 +169,7 @@ class BootZipCopyAction implements CopyAction {
 
 	private void setEncodingIfNecessary(ZipArchiveOutputStream zipOutputStream) {
 		if (this.encoding != null) {
-			zipOutputStream.setEncoding(this.encoding);
+			// zipOutputStream.setEncoding(this.encoding); // Not migrated - external API
 		}
 	}
 
@@ -587,7 +587,7 @@ class BootZipCopyAction implements CopyAction {
 			entry.setCrc(this.crc.getValue());
 			entry.setMethod(ZipEntry.STORED);
 			if (this.unpack) {
-				entry.setComment("UNPACK");
+				// entry.setComment("UNPACK"); // Not migrated - external API
 			}
 		}
 

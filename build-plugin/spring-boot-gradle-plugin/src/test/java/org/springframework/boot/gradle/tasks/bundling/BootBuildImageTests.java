@@ -73,7 +73,7 @@ class BootBuildImageTests {
 
 	@Test
 	void whenProjectVersionIsSpecifiedThenItIsUsedInTagOfImageName() {
-		this.project.setVersion("1.2.3");
+		this.project.getVersion().set("1.2.3");
 		assertThat(this.buildImage.getImageName().get()).isEqualTo("docker.io/library/build-image-test:1.2.3");
 		BuildRequest request = this.buildImage.createRequest();
 		assertThat(request.getName().getDomain()).isEqualTo("docker.io");
@@ -84,7 +84,7 @@ class BootBuildImageTests {
 
 	@Test
 	void whenImageNameIsSpecifiedThenItIsUsedInRequest() {
-		this.project.setVersion("1.2.3");
+		this.project.getVersion().set("1.2.3");
 		this.buildImage.getImageName().set("example.com/test/build-image:1.0");
 		assertThat(this.buildImage.getImageName().get()).isEqualTo("example.com/test/build-image:1.0");
 		BuildRequest request = this.buildImage.createRequest();

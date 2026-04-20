@@ -121,7 +121,7 @@ class BootArchiveSupport {
 			@Nullable LayerResolver layerResolver, @Nullable String jarmodeToolsLocation) {
 		File output = jar.getArchiveFile().get().getAsFile();
 		Manifest manifest = jar.getManifest();
-		boolean preserveFileTimestamps = jar.isPreserveFileTimestamps();
+		boolean preserveFileTimestamps = jar.getPreserveFileTimestamps().get();
 		Integer dirPermissions = getUnixNumericDirPermissions(jar);
 		Integer filePermissions = getUnixNumericFilePermissions(jar);
 		boolean includeDefaultLoader = isUsingDefaultLoader(jar);

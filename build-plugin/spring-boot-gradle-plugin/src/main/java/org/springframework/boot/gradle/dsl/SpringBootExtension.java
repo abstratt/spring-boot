@@ -96,6 +96,7 @@ public class SpringBootExtension {
 			this.project.getExtensions()
 				.getByType(JavaPluginExtension.class)
 				.getSourceSets()
+																																																																															.get()
 				.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
 				.getResources()
 				.srcDir(bootBuildInfo);
