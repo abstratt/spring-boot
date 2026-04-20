@@ -169,7 +169,7 @@ class BootZipCopyAction implements CopyAction {
 
 	private void setEncodingIfNecessary(ZipArchiveOutputStream zipOutputStream) {
 		if (this.encoding != null) {
-			zipOutputStream.getEncoding().set(this.encoding);
+			zipOutputStream.setEncoding(this.encoding);
 		}
 	}
 
@@ -324,7 +324,7 @@ class BootZipCopyAction implements CopyAction {
 		}
 
 		private void writeJarModeLibrary(String location, JarModeLibrary library) throws IOException {
-			String name = location + library.getName().get();
+			String name = location + library.getName();
 			writeEntry(name, ZipEntryContentWriter.fromInputStream(library.openStream()), false,
 					(entry) -> prepareStoredEntry(library::openStream, false, entry));
 			if (BootZipCopyAction.this.layerResolver != null) {
@@ -587,7 +587,7 @@ class BootZipCopyAction implements CopyAction {
 			entry.setCrc(this.crc.getValue());
 			entry.setMethod(ZipEntry.STORED);
 			if (this.unpack) {
-				entry.getComment().set("UNPACK");
+				entry.setComment("UNPACK");
 			}
 		}
 

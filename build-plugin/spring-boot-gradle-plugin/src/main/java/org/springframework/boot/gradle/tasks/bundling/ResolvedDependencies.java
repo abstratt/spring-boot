@@ -70,7 +70,7 @@ class ResolvedDependencies {
 	}
 
 	private static LibraryCoordinates libraryCoordinates(Project project) {
-		return LibraryCoordinates.of(Objects.toString(project.getGroup()), project.getName().get(),
+		return LibraryCoordinates.of(Objects.toString(project.getGroup()), project.getName(),
 				Objects.toString(project.getVersion()));
 	}
 
@@ -99,7 +99,7 @@ class ResolvedDependencies {
 		if (id instanceof ModuleComponentArtifactIdentifier moduleComponentId) {
 			ModuleComponentIdentifier moduleId = moduleComponentId.getComponentIdentifier();
 			return new DependencyDescriptor(
-					LibraryCoordinates.of(moduleId.getGroup().get(), moduleId.getModule().get(), moduleId.getVersion().get()), false);
+					LibraryCoordinates.of(moduleId.getGroup(), moduleId.getModule(), moduleId.getVersion()), false);
 		}
 		ComponentIdentifier componentIdentifier = id.getComponentIdentifier();
 		if (componentIdentifier instanceof ProjectComponentIdentifier projectComponentId) {

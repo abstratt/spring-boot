@@ -57,9 +57,9 @@ public abstract class BootRun extends JavaExec {
 	 * @param sourceSet the source set
 	 */
 	public void sourceResources(SourceSet sourceSet) {
-		File resourcesDir = sourceSet.getOutput().get().getResourcesDir();
+		File resourcesDir = sourceSet.getOutput().getResourcesDir();
 		Set<File> srcDirs = sourceSet.getResources().getSrcDirs();
-		getClasspath().from(getProject().files(srcDirs, getClasspath().get()).filter((file) -> !file.equals(resourcesDir)));
+		getClasspath().from(getProject().files(srcDirs, getClasspath()).filter((file) -> !file.equals(resourcesDir)));
 	}
 
 	@Override

@@ -97,7 +97,7 @@ public class GradleBuild {
 	}
 
 	public GradleBuild script(String script) {
-		this.script = script.endsWith(this.dsl.getExtension().get()) ? script : script + this.dsl.getExtension().get();
+		this.script = script.endsWith(this.dsl.getExtension()) ? script : script + this.dsl.getExtension();
 		return this;
 	}
 
@@ -172,7 +172,7 @@ public class GradleBuild {
 	public GradleRunner prepareRunner(String... arguments) throws IOException {
 		this.scriptProperties.put("bootVersion", getBootVersion());
 		this.scriptProperties.put("dependencyManagementPluginVersion", getDependencyManagementPluginVersion());
-		copyTransformedScript(this.script, new File(this.projectDir, "build" + this.dsl.getExtension().get()));
+		copyTransformedScript(this.script, new File(this.projectDir, "build" + this.dsl.getExtension()));
 		if (this.settings != null) {
 			copyTransformedScript(this.settings, new File(this.projectDir, "settings.gradle"));
 		}

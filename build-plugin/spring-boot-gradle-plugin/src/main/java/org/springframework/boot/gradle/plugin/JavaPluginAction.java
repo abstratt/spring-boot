@@ -117,7 +117,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							.getByType(SourceSetContainer.class)
 							.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
 							.getOutput();
-						resolveMainClassName.getClasspath().from(classpath);
+						resolveMainClassName.setClasspath(classpath);
 						resolveMainClassName.getConfiguredMainClassName().convention(project.provider(() -> {
 							String javaApplicationMainClass = getJavaApplicationMainClass(extensions);
 							if (javaApplicationMainClass != null) {
@@ -144,7 +144,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							return project.files(sourceSets.getByName(SourceSet.TEST_SOURCE_SET_NAME).getOutput(),
 									sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME).getOutput());
 						};
-						resolveMainClassName.getClasspath().from(classpath);
+						resolveMainClassName.setClasspath(classpath);
 						resolveMainClassName.getOutputFile()
 							.set(project.getLayout().getBuildDirectory().file("resolvedMainTestClassName"));
 					});
@@ -256,7 +256,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 
 	private void configureParametersCompilerArg(Project project) {
 		project.getTasks().withType(JavaCompile.class).configureEach((compile) -> {
-			List<String> compilerArgs = compile.getOptions().getCompilerArgs();
+			List<String> compilerArgs = compile.getOptions().getCompilerArgs().get();
 			if (!compilerArgs.contains(PARAMETERS_COMPILER_ARG)) {
 				compilerArgs.add(PARAMETERS_COMPILER_ARG);
 			}
@@ -366,7 +366,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 		}
 
 		private void configureAdditionalMetadataLocations(JavaCompile compile) {
-			compile.getOptions().get()
+			compile.getOptions()
 				.getCompilerArgs()
 				.add("-Aorg.springframework.boot.configurationprocessor.additionalMetadataLocations="
 						+ StringUtils.collectionToCommaDelimitedString(this.locations));
