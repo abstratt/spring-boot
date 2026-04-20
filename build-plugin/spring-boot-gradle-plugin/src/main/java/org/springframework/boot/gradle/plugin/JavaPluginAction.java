@@ -117,7 +117,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							.getByType(SourceSetContainer.class)
 							.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
 							.getOutput();
-						resolveMainClassName.setClasspath(classpath);
+						resolveMainClassName.getClasspath().from(classpath);
 						resolveMainClassName.getConfiguredMainClassName().convention(project.provider(() -> {
 							String javaApplicationMainClass = getJavaApplicationMainClass(extensions);
 							if (javaApplicationMainClass != null) {
@@ -144,7 +144,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							return project.files(sourceSets.getByName(SourceSet.TEST_SOURCE_SET_NAME).getOutput(),
 									sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME).getOutput());
 						};
-						resolveMainClassName.setClasspath(classpath);
+						resolveMainClassName.getClasspath().from(classpath);
 						resolveMainClassName.getOutputFile()
 							.set(project.getLayout().getBuildDirectory().file("resolvedMainTestClassName"));
 					});
@@ -250,7 +250,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 
 	private void configureUtf8Encoding(JavaCompile compile) {
 		if (compile.getOptions().getEncoding() == null) {
-			compile.getOptions().setEncoding("UTF-8");
+			compile.getOptions().getEncoding().set("UTF-8");
 		}
 	}
 
@@ -366,7 +366,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 		}
 
 		private void configureAdditionalMetadataLocations(JavaCompile compile) {
-			compile.getOptions()
+			compile.getOptions().get()
 				.getCompilerArgs()
 				.add("-Aorg.springframework.boot.configurationprocessor.additionalMetadataLocations="
 						+ StringUtils.collectionToCommaDelimitedString(this.locations));

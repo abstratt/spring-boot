@@ -59,11 +59,11 @@ class LoaderZipEntries {
 				getResourceAsStream("/META-INF/loader/spring-boot-loader.jar"))) {
 			java.util.zip.ZipEntry entry = loaderJar.getNextEntry();
 			while (entry != null) {
-				if (entry.isDirectory() && !entry.getName().equals("META-INF/")) {
+				if (entry.isDirectory() && !entry.getName().get().equals("META-INF/")) {
 					writeDirectory(new ZipArchiveEntry(entry), out);
 					written.addDirectory(entry);
 				}
-				else if (entry.getName().endsWith(".class") || entry.getName().startsWith("META-INF/services/")) {
+				else if (entry.getName().get().endsWith(".class") || entry.getName().startsWith("META-INF/services/")) {
 					writeFile(new ZipArchiveEntry(entry), loaderJar, out);
 					written.addFile(entry);
 				}
@@ -113,11 +113,11 @@ class LoaderZipEntries {
 		private final Set<String> files = new LinkedHashSet<>();
 
 		private void addDirectory(ZipEntry entry) {
-			this.directories.add(entry.getName());
+			this.directories.add(entry.getName().get());
 		}
 
 		private void addFile(ZipEntry entry) {
-			this.files.add(entry.getName());
+			this.files.add(entry.getName().get());
 		}
 
 		boolean isWrittenDirectory(FileTreeElement element) {
