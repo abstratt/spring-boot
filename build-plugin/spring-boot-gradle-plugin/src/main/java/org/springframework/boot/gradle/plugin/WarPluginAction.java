@@ -96,7 +96,7 @@ class WarPluginAction implements PluginApplicationAction {
 				bootWar.setDescription("Assembles an executable war archive containing webapp"
 						+ " content, and the main classes and their dependencies.");
 				bootWar.providedClasspath(providedClasspath);
-				bootWar.setClasspath(classpath);
+				bootWar.getClasspath().setFrom(classpath);
 				Provider<String> manifestStartClass = project
 					.provider(() -> (String) bootWar.getManifest().getAttributes().get("Start-Class"));
 				bootWar.getMainClass()

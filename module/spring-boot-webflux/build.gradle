@@ -65,6 +65,6 @@ tasks.named("compileTestJava") {
 }
 
 tasks.named("test") {
-	jvmArgs += "--add-opens=java.base/java.net=ALL-UNNAMED"
+	jvmArgs.add("--add-opens=java.base/java.net=ALL-UNNAMED")
 }
 

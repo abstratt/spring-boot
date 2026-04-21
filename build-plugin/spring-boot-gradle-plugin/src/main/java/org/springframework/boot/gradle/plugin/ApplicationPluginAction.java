@@ -54,7 +54,7 @@ final class ApplicationPluginAction implements PluginApplicationAction {
 		DistributionContainer distributions = project.getExtensions().getByType(DistributionContainer.class);
 		Distribution distribution = distributions.create("boot");
 		distribution.getDistributionBaseName()
-			.convention((project.provider(() -> javaApplication.getApplicationName() + "-boot")));
+			.convention((project.provider(() -> javaApplication.getApplicationName().get() + "-boot")));
 		TaskProvider<CreateStartScripts> bootStartScripts = project.getTasks()
 			.register("bootStartScripts", CreateStartScripts.class,
 					(task) -> configureCreateStartScripts(project, javaApplication, distribution, task));
@@ -87,13 +87,12 @@ final class ApplicationPluginAction implements PluginApplicationAction {
 		project.getConfigurations().all((configuration) -> {
 			if ("bootArchives".equals(configuration.getName())) {
 				distribution.getContents().with(artifactFilesToLibCopySpec(project, configuration));
-				createStartScripts.setClasspath(configuration.getArtifacts().getFiles());
+				createStartScripts.getClasspath().setFrom(configuration.getArtifacts().getFiles());
 			}
 		});
-		createStartScripts.getConventionMapping()
-			.map("outputDir", () -> project.getLayout().getBuildDirectory().dir("bootScripts").get().getAsFile());
-		createStartScripts.getConventionMapping().map("applicationName", javaApplication::getApplicationName);
-		createStartScripts.getConventionMapping().map("defaultJvmOpts", javaApplication::getApplicationDefaultJvmArgs);
+		createStartScripts.getOutputDir().convention(project.getLayout().getBuildDirectory().dir("bootScripts"));
+		createStartScripts.getApplicationName().convention(javaApplication.getApplicationName());
+		createStartScripts.getDefaultJvmOpts().convention(javaApplication.getApplicationDefaultJvmArgs());
 	}
 
 	private CopySpec artifactFilesToLibCopySpec(Project project, Configuration configuration) {

@@ -94,6 +94,16 @@ public abstract class BootWar extends War implements BootArchive {
 	}
 
 	@Override
+	public void setClasspath(Object classpath) {
+		getClasspath().setFrom(getProject().files(classpath));
+	}
+
+	@Override
+	public void setClasspath(FileCollection classpath) {
+		getClasspath().setFrom(getProject().files(classpath));
+	}
+
+	@Override
 	public void resolvedArtifacts(Provider<Set<ResolvedArtifactResult>> resolvedArtifacts) {
 		this.resolvedDependencies.resolvedArtifacts(resolvedArtifacts);
 	}
