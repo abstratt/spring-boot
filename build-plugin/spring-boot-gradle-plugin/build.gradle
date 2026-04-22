@@ -122,7 +122,10 @@ javadoc {
 		splitIndex = true
 		use = true
 		windowTitle = "Spring Boot Gradle Plugin ${project.version} API"
-		links "https://docs.gradle.org/$gradle.gradleVersion/javadoc"
+		// Gradle javadoc link removed: the migration uses a custom Provider API
+		// distribution whose version has no published javadoc, and the public
+		// /current/javadoc only exposes element-list, not the package-list expected
+		// by `javadoc -link`.
 		links "https://docs.oracle.com/en/java/javase/17/docs/api"
 	}
 }
