@@ -117,7 +117,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							.getByType(SourceSetContainer.class)
 							.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
 							.getOutput();
-						resolveMainClassName.setClasspath(classpath);
+						resolveMainClassName.getClasspath().setFrom(classpath);
 						resolveMainClassName.getConfiguredMainClassName().convention(project.provider(() -> {
 							String javaApplicationMainClass = getJavaApplicationMainClass(extensions);
 							if (javaApplicationMainClass != null) {
@@ -144,7 +144,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							return project.files(sourceSets.getByName(SourceSet.TEST_SOURCE_SET_NAME).getOutput(),
 									sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME).getOutput());
 						};
-						resolveMainClassName.setClasspath(classpath);
+						resolveMainClassName.getClasspath().setFrom(classpath);
 						resolveMainClassName.getOutputFile()
 							.set(project.getLayout().getBuildDirectory().file("resolvedMainTestClassName"));
 					});

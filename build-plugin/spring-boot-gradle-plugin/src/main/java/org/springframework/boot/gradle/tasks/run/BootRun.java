@@ -59,13 +59,16 @@ public abstract class BootRun extends JavaExec {
 	public void sourceResources(SourceSet sourceSet) {
 		File resourcesDir = sourceSet.getOutput().getResourcesDir();
 		Set<File> srcDirs = sourceSet.getResources().getSrcDirs();
-		setClasspath(getProject().files(srcDirs, getClasspath()).filter((file) -> !file.equals(resourcesDir)));
+		// Snapshot the current classpath via getFiles() to avoid a self-referential provider.
+		getClasspath()
+			.setFrom(getProject().files(srcDirs, getClasspath().getFiles()).filter((file) -> !file.equals(resourcesDir)));
 	}
 
 	@Override
 	public void exec() {
 		if (getOptimizedLaunch().get()) {
-			setJvmArgs(getJvmArgs());
+			// Resolve and re-set jvmArgs to detach it from its convention before appending.
+			getJvmArgs().set(getJvmArgs().get());
 			jvmArgs("-XX:TieredStopAtLevel=1");
 		}
 		if (System.console() != null) {
