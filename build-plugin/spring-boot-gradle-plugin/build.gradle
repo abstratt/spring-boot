@@ -122,7 +122,7 @@ javadoc {
 		splitIndex = true
 		use = true
 		windowTitle = "Spring Boot Gradle Plugin ${project.version} API"
-		links "https://docs.gradle.org/$gradle.gradleVersion/javadoc"
+		// Gradle dev-distribution versions have no published javadoc; link only the JDK.
 		links "https://docs.oracle.com/en/java/javase/17/docs/api"
 	}
 }
