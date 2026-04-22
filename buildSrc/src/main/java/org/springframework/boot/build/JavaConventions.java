@@ -296,8 +296,8 @@ class JavaConventions {
 		checkstyle.getConfigDirectory().set(project.getRootProject().file("config/checkstyle"));
 		String version = SpringJavaFormatPlugin.class.getPackage().getImplementationVersion();
 		DependencySet checkstyleDependencies = project.getConfigurations().getByName("checkstyle").getDependencies();
-		checkstyleDependencies
-			.add(project.getDependencies().create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion().get()));
+		checkstyleDependencies.add(project.getDependencies()
+			.create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion().get()));
 		checkstyleDependencies
 			.add(project.getDependencies().create("io.spring.javaformat:spring-javaformat-checkstyle:" + version));
 		project.getTasks().withType(CheckFormat.class, this::excludeGeneratedSources);
