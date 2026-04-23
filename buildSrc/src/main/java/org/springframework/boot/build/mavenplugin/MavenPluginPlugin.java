@@ -180,8 +180,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 			.components((components) -> components.all(MavenRepositoryComponentMetadataRule.class));
 		TaskProvider<Sync> populateRepository = project.getTasks()
 			.register("populateTestMavenRepository", Sync.class, (task) -> {
-				task.getDestinationDir().set(
-						project.getLayout().getBuildDirectory().dir("test-maven-repository").get().getAsFile());
+				task.into(project.getLayout().getBuildDirectory().dir("test-maven-repository"));
 				task.with(copyIntTestMavenRepositoryFiles(project, populateMavenRepository));
 				task.dependsOn(
 						project.getTasks().getByName(MavenRepositoryPlugin.PUBLISH_TO_PROJECT_REPOSITORY_TASK_NAME));
@@ -235,7 +234,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 
 	private TaskProvider<Sync> createSyncHelpMojoInputsTask(Project project, Provider<Directory> helpMojoDir) {
 		return project.getTasks().register("syncHelpMojoInputs", Sync.class, (task) -> {
-			task.getDestinationDir().set(helpMojoDir.get().getAsFile());
+			task.into(helpMojoDir);
 			File pomFile = new File(project.getProjectDir(), "src/maven/resources/pom.xml");
 			task.from(pomFile, (copy) -> replaceVersionPlaceholder(copy, project));
 		});
@@ -287,7 +286,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 	private TaskProvider<Sync> createSyncPluginDescriptorInputs(Project project, Provider<Directory> destination,
 			SourceSet sourceSet) {
 		return project.getTasks().register("syncPluginDescriptorInputs", Sync.class, (task) -> {
-			task.getDestinationDir().set(destination.get().getAsFile());
+			task.into(destination);
 			File pomFile = new File(project.getProjectDir(), "src/maven/resources/pom.xml");
 			task.from(pomFile, (copy) -> replaceVersionPlaceholder(copy, project));
 			task.from(sourceSet.getOutput().getClassesDirs(), (sync) -> sync.into("target/classes"));
