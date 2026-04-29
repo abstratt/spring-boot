@@ -70,7 +70,7 @@ final class CyclonedxPluginAction implements PluginApplicationAction {
 	private void configureJavaPlugin(Project project, TaskProvider<CyclonedxAggregateTask> cycloneDxTaskProvider) {
 		configurePlugin(project, JavaPlugin.class, (javaPlugin) -> {
 			JavaPluginExtension javaPluginExtension = project.getExtensions().getByType(JavaPluginExtension.class);
-			SourceSet main = javaPluginExtension.getSourceSets().getByName(SourceSet.MAIN_SOURCE_SET_NAME);
+			SourceSet main = javaPluginExtension.getSourceSets().get().getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 			configureTask(project, main.getProcessResourcesTaskName(), Copy.class, (copy) -> {
 				copy.dependsOn(cycloneDxTaskProvider);
 				Provider<String> sbomFileName = cycloneDxTaskProvider.flatMap(

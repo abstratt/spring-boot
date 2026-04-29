@@ -42,7 +42,7 @@ public class ArchitecturePlugin implements Plugin<Project> {
 
 	private void registerTasks(Project project) {
 		JavaPluginExtension javaPluginExtension = project.getExtensions().getByType(JavaPluginExtension.class);
-		for (SourceSet sourceSet : javaPluginExtension.getSourceSets()) {
+		for (SourceSet sourceSet : javaPluginExtension.getSourceSets().get()) {
 			registerArchitectureCheck(sourceSet, "java", project)
 				.configure((task) -> task.setClasses(project.files(project.getTasks()
 					.named(sourceSet.getCompileTaskName("java"), JavaCompile.class)

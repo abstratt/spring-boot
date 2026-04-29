@@ -90,12 +90,12 @@ public class SpringBootExtension {
 		TaskProvider<BuildInfo> bootBuildInfo = tasks.register("bootBuildInfo", BuildInfo.class,
 				this::configureBuildInfoTask);
 		this.project.getPlugins().withType(JavaPlugin.class, (plugin) -> {
-			bootBuildInfo.configure((buildInfo) -> buildInfo.getProperties()
+			bootBuildInfo.configure((buildInfo) -> buildInfo.getProperties().get()
 				.getArtifact()
 				.convention(this.project.provider(this::determineArtifactBaseName)));
 			this.project.getExtensions()
 				.getByType(JavaPluginExtension.class)
-				.getSourceSets()
+				.getSourceSets().get()
 				.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
 				.getResources()
 				.srcDir(bootBuildInfo);

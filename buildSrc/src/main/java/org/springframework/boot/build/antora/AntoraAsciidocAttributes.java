@@ -66,7 +66,7 @@ public class AntoraAsciidocAttributes {
 	private final Map<String, ?> projectProperties;
 
 	public AntoraAsciidocAttributes(Project project, BomExtension dependencyBom, ResolvedBom resolvedBom) {
-		this.version = String.valueOf(project.getVersion());
+		this.version = String.valueOf(project.getVersion().get());
 		this.latestVersion = Boolean.parseBoolean(String.valueOf(project.findProperty("latestVersion")));
 		this.buildType = BuildProperties.get(project).buildType();
 		this.artifactRelease = ArtifactRelease.forProject(project);

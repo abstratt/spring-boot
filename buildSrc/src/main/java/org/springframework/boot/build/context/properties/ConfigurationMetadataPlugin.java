@@ -58,7 +58,7 @@ public class ConfigurationMetadataPlugin implements Plugin<Project> {
 					CheckManualSpringConfigurationMetadata.class);
 		SourceSet mainSourceSet = project.getExtensions()
 			.getByType(JavaPluginExtension.class)
-			.getSourceSets()
+			.getSourceSets().get()
 			.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 		Provider<File> manualMetadataLocation = project.getTasks()
 			.named(mainSourceSet.getProcessResourcesTaskName(), ProcessResources.class)

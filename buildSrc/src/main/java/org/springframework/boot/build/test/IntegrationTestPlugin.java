@@ -64,7 +64,7 @@ public class IntegrationTestPlugin implements Plugin<Project> {
 	}
 
 	private SourceSet createSourceSet(Project project) {
-		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets();
+		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets().get();
 		SourceSet intTestSourceSet = sourceSets.create(INT_TEST_SOURCE_SET_NAME);
 		SourceSet main = sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 		intTestSourceSet.setCompileClasspath(intTestSourceSet.getCompileClasspath().plus(main.getOutput()));
@@ -76,8 +76,8 @@ public class IntegrationTestPlugin implements Plugin<Project> {
 		return project.getTasks().register(INT_TEST_TASK_NAME, Test.class, (task) -> {
 			task.setGroup(LifecycleBasePlugin.VERIFICATION_GROUP);
 			task.setDescription("Runs integration tests.");
-			task.setTestClassesDirs(intTestSourceSet.getOutput().getClassesDirs());
-			task.setClasspath(intTestSourceSet.getRuntimeClasspath());
+			task.getTestClassesDirs().setFrom(intTestSourceSet.getOutput().getClassesDirs());
+			task.getClasspath().setFrom(intTestSourceSet.getRuntimeClasspath());
 			task.shouldRunAfter(JavaPlugin.TEST_TASK_NAME);
 		});
 	}

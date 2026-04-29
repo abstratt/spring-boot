@@ -79,8 +79,8 @@ public class BomPlugin implements Plugin<Project> {
 	private void createApiEnforcedConfiguration(Project project) {
 		Configuration apiEnforced = project.getConfigurations()
 			.create(API_ENFORCED_CONFIGURATION_NAME, (configuration) -> {
-				configuration.setCanBeConsumed(false);
-				configuration.setCanBeResolved(false);
+				configuration.getCanBeConsumed().set(false);
+				configuration.getCanBeResolved().set(false);
 				configuration.setVisible(false);
 			});
 		project.getConfigurations()

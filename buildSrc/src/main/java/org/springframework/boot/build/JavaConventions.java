@@ -168,7 +168,7 @@ class JavaConventions {
 				task.getPackageName().set("org.springframework.boot.build.legal");
 				task.getDestinationDirectory().set(project.getLayout().getBuildDirectory().dir("legal"));
 				task.getResourceNames().set(Arrays.asList("LICENSE.txt", "NOTICE.txt"));
-				task.getProperties().put("version", project.getVersion().toString());
+				task.getProperties().put("version", project.getVersion().get().toString());
 			});
 		SourceSetContainer sourceSets = project.getExtensions().getByType(SourceSetContainer.class);
 		Set<String> sourceJarTaskNames = sourceSets.stream()
@@ -187,7 +187,7 @@ class JavaConventions {
 				attributes.put("Built-By", "Spring");
 				attributes.put("Implementation-Title",
 						determineImplementationTitle(project, sourceJarTaskNames, javadocJarTaskNames, jar));
-				attributes.put("Implementation-Version", project.getVersion());
+				attributes.put("Implementation-Version", project.getVersion().get());
 				manifest.attributes(attributes);
 			});
 		}));
@@ -207,7 +207,7 @@ class JavaConventions {
 	private void configureTestConventions(Project project) {
 		project.getTasks().withType(Test.class, (test) -> {
 			test.useJUnitPlatform();
-			test.setMaxHeapSize("1536M");
+			test.getMaxHeapSize().set("1536M");
 			project.getTasks().withType(Checkstyle.class, test::mustRunAfter);
 			project.getTasks().withType(CheckFormat.class, test::mustRunAfter);
 			configureTestRetries(test);
@@ -263,12 +263,12 @@ class JavaConventions {
 	private void configureJavaConventions(Project project) {
 		project.getTasks().withType(JavaCompile.class, (compile) -> {
 			compile.doFirst((task) -> assertCompatible(compile));
-			compile.getOptions().setEncoding("UTF-8");
+			compile.getOptions().getEncoding().set("UTF-8");
 			compile.getOptions().getRelease().set(RUNTIME_JAVA_VERSION);
 			Set<String> args = new LinkedHashSet<>(compile.getOptions().getCompilerArgs());
 			args.addAll(List.of("-parameters", "-Werror", "-Xlint:unchecked", "-Xlint:deprecation", "-Xlint:rawtypes",
 					"-Xlint:varargs"));
-			compile.getOptions().setCompilerArgs(new ArrayList<>(args));
+			compile.getOptions().getCompilerArgs().set(new ArrayList<>(args));
 		});
 	}
 
@@ -288,16 +288,16 @@ class JavaConventions {
 
 	private void configureSpringJavaFormat(Project project) {
 		project.getPlugins().apply(SpringJavaFormatPlugin.class);
-		project.getTasks().withType(Format.class, (Format) -> Format.setEncoding("UTF-8"));
+		project.getTasks().withType(Format.class, (Format) -> Format.getEncoding().set("UTF-8"));
 		project.getPlugins().apply(CheckstylePlugin.class);
 		CheckstyleExtension checkstyle = project.getExtensions().getByType(CheckstyleExtension.class);
 		String checkstyleToolVersion = (String) project.findProperty("checkstyleToolVersion");
-		checkstyle.setToolVersion(checkstyleToolVersion);
+		checkstyle.getToolVersion().set(checkstyleToolVersion);
 		checkstyle.getConfigDirectory().set(project.getRootProject().file("config/checkstyle"));
 		String version = SpringJavaFormatPlugin.class.getPackage().getImplementationVersion();
 		DependencySet checkstyleDependencies = project.getConfigurations().getByName("checkstyle").getDependencies();
 		checkstyleDependencies
-			.add(project.getDependencies().create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion()));
+			.add(project.getDependencies().create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion().get()));
 		checkstyleDependencies
 			.add(project.getDependencies().create("io.spring.javaformat:spring-javaformat-checkstyle:" + version));
 		project.getTasks().withType(CheckFormat.class, this::excludeGeneratedSources);
@@ -317,8 +317,8 @@ class JavaConventions {
 		ConfigurationContainer configurations = project.getConfigurations();
 		Configuration dependencyManagement = configurations.create("dependencyManagement", (configuration) -> {
 			configuration.setVisible(false);
-			configuration.setCanBeConsumed(false);
-			configuration.setCanBeResolved(false);
+			configuration.getCanBeConsumed().set(false);
+			configuration.getCanBeResolved().set(false);
 		});
 		configurations
 			.matching((configuration) -> (configuration.getName().endsWith("Classpath")
@@ -358,26 +358,26 @@ class JavaConventions {
 		TaskProvider<CheckClasspathForProhibitedDependencies> checkClasspathForProhibitedDependencies = project
 			.getTasks()
 			.register("check" + StringUtils.capitalize(classpath.getName() + "ForProhibitedDependencies"),
-					CheckClasspathForProhibitedDependencies.class, (task) -> task.setClasspath(classpath));
+					CheckClasspathForProhibitedDependencies.class, (task) -> task.getClasspath().setFrom(classpath));
 		project.getTasks().getByName(JavaBasePlugin.CHECK_TASK_NAME).dependsOn(checkClasspathForProhibitedDependencies);
 	}
 
 	private void configureFactoriesFilesChecks(Project project) {
-		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets();
+		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets().get();
 		sourceSets.matching((sourceSet) -> SourceSet.MAIN_SOURCE_SET_NAME.equals(sourceSet.getName()))
 			.configureEach((main) -> {
 				TaskProvider<Task> check = project.getTasks().named(JavaBasePlugin.CHECK_TASK_NAME);
 				TaskProvider<CheckAotFactories> checkAotFactories = project.getTasks()
 					.register("checkAotFactories", CheckAotFactories.class, (task) -> {
-						task.setSource(main.getResources());
-						task.setClasspath(main.getOutput().getClassesDirs());
+						task.getSource().set(main.getResources());
+						task.getClasspath().setFrom(main.getOutput().getClassesDirs());
 						task.setDescription("Checks the META-INF/spring/aot.factories file of the main source set.");
 					});
 				check.configure((task) -> task.dependsOn(checkAotFactories));
 				TaskProvider<CheckSpringFactories> checkSpringFactories = project.getTasks()
 					.register("checkSpringFactories", CheckSpringFactories.class, (task) -> {
-						task.setSource(main.getResources());
-						task.setClasspath(main.getOutput().getClassesDirs());
+						task.getSource().set(main.getResources());
+						task.getClasspath().setFrom(main.getOutput().getClassesDirs());
 						task.setDescription("Checks the META-INF/spring.factories file of the main source set.");
 					});
 				check.configure((task) -> task.dependsOn(checkSpringFactories));

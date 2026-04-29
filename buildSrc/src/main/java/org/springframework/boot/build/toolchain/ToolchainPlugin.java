@@ -63,7 +63,7 @@ public class ToolchainPlugin implements Plugin<Project> {
 	}
 
 	private void disableToolchainTasks(Project project) {
-		project.getTasks().withType(Test.class, (task) -> task.setEnabled(false));
+		project.getTasks().withType(Test.class, (task) -> task.getEnabled().set(false));
 	}
 
 	private void configureTestToolchain(Project project, JavaLanguageVersion toolchainVersion) {

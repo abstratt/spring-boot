@@ -82,7 +82,7 @@ public class BomExtension {
 	public BomExtension(Project project) {
 		this.project = project;
 		this.upgradeHandler = project.getObjects().newInstance(UpgradeHandler.class, project);
-		this.id = "%s:%s:%s".formatted(project.getGroup(), project.getName(), project.getVersion());
+		this.id = "%s:%s:%s".formatted(project.getGroup(), project.getName(), project.getVersion().get());
 	}
 
 	public String getId() {

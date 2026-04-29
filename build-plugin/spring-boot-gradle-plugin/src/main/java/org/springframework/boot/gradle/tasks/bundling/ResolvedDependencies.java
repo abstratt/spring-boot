@@ -71,7 +71,7 @@ class ResolvedDependencies {
 
 	private static LibraryCoordinates libraryCoordinates(Project project) {
 		return LibraryCoordinates.of(Objects.toString(project.getGroup()), project.getName(),
-				Objects.toString(project.getVersion()));
+				Objects.toString(project.getVersion().get()));
 	}
 
 	@Input

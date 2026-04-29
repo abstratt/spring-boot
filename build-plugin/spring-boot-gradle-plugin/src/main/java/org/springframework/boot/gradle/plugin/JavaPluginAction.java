@@ -117,7 +117,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							.getByType(SourceSetContainer.class)
 							.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
 							.getOutput();
-						resolveMainClassName.setClasspath(classpath);
+						resolveMainClassName.getClasspath().setFrom(classpath);
 						resolveMainClassName.getConfiguredMainClassName().convention(project.provider(() -> {
 							String javaApplicationMainClass = getJavaApplicationMainClass(extensions);
 							if (javaApplicationMainClass != null) {
@@ -144,7 +144,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 							return project.files(sourceSets.getByName(SourceSet.TEST_SOURCE_SET_NAME).getOutput(),
 									sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME).getOutput());
 						};
-						resolveMainClassName.setClasspath(classpath);
+						resolveMainClassName.getClasspath().setFrom(classpath);
 						resolveMainClassName.getOutputFile()
 							.set(project.getLayout().getBuildDirectory().file("resolvedMainTestClassName"));
 					});
@@ -160,7 +160,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 
 	private TaskProvider<BootJar> configureBootJarTask(Project project,
 			TaskProvider<ResolveMainClassName> resolveMainClassName) {
-		SourceSet mainSourceSet = javaPluginExtension(project).getSourceSets()
+		SourceSet mainSourceSet = javaPluginExtension(project).getSourceSets().get()
 			.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 		Configuration developmentOnly = project.getConfigurations()
 			.getByName(SpringBootPlugin.DEVELOPMENT_ONLY_CONFIGURATION_NAME);
@@ -204,7 +204,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 
 	private void configureBootRunTask(Project project, TaskProvider<ResolveMainClassName> resolveMainClassName) {
 		Callable<FileCollection> classpath = () -> {
-			SourceSet mainSourceSet = javaPluginExtension(project).getSourceSets()
+			SourceSet mainSourceSet = javaPluginExtension(project).getSourceSets().get()
 				.findByName(SourceSet.MAIN_SOURCE_SET_NAME);
 			Assert.state(mainSourceSet != null, "'mainSourceSet' must not be null");
 			return mainSourceSet.getRuntimeClasspath().filter(new JarTypeFileSpec());
@@ -220,7 +220,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 
 	private void configureBootTestRunTask(Project project, TaskProvider<ResolveMainClassName> resolveMainClassName) {
 		Callable<FileCollection> classpath = () -> {
-			SourceSet testSourceSet = javaPluginExtension(project).getSourceSets()
+			SourceSet testSourceSet = javaPluginExtension(project).getSourceSets().get()
 				.findByName(SourceSet.TEST_SOURCE_SET_NAME);
 			Assert.state(testSourceSet != null, "'testSourceSet' must not be null");
 			return testSourceSet.getRuntimeClasspath().filter(new JarTypeFileSpec());
@@ -249,8 +249,8 @@ final class JavaPluginAction implements PluginApplicationAction {
 	}
 
 	private void configureUtf8Encoding(JavaCompile compile) {
-		if (compile.getOptions().getEncoding() == null) {
-			compile.getOptions().setEncoding("UTF-8");
+		if (compile.getOptions().getEncoding().get() == null) {
+			compile.getOptions().getEncoding().set("UTF-8");
 		}
 	}
 
@@ -273,7 +273,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 		SourceSetContainer sourceSets = compile.getProject()
 			.getExtensions()
 			.getByType(JavaPluginExtension.class)
-			.getSourceSets();
+			.getSourceSets().get();
 		sourceSets.stream()
 			.filter((candidate) -> candidate.getCompileJavaTaskName().equals(compile.getName()))
 			.map((match) -> match.getResources().getSrcDirs())
@@ -296,8 +296,8 @@ final class JavaPluginAction implements PluginApplicationAction {
 			}
 		});
 		productionRuntimeClasspath.setExtendsFrom(runtimeClasspath.getExtendsFrom());
-		productionRuntimeClasspath.setCanBeResolved(runtimeClasspath.isCanBeResolved());
-		productionRuntimeClasspath.setCanBeConsumed(runtimeClasspath.isCanBeConsumed());
+		productionRuntimeClasspath.getCanBeResolved().set(runtimeClasspath.isCanBeResolved());
+		productionRuntimeClasspath.getCanBeConsumed().set(runtimeClasspath.isCanBeConsumed());
 		productionRuntimeClasspath.shouldResolveConsistentlyWith(runtimeClasspath);
 	}
 

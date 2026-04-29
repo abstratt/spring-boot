@@ -53,7 +53,7 @@ class NativeImagePluginAction implements PluginApplicationAction {
 		project.getPlugins().apply(SpringBootAotPlugin.class);
 		project.getPlugins().withType(JavaPlugin.class).all((plugin) -> {
 			JavaPluginExtension javaPluginExtension = project.getExtensions().getByType(JavaPluginExtension.class);
-			SourceSetContainer sourceSets = javaPluginExtension.getSourceSets();
+			SourceSetContainer sourceSets = javaPluginExtension.getSourceSets().get();
 			GraalVMExtension graalVmExtension = configureGraalVmExtension(project);
 			configureMainNativeBinaryClasspath(project, sourceSets, graalVmExtension);
 			configureTestNativeBinaryClasspath(sourceSets, graalVmExtension);

@@ -124,7 +124,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 				.withPathSensitivity(PathSensitivity.RELATIVE)
 				.withPropertyName("versionProperties"));
 		publishOptionalDependenciesInPom(project);
-		project.getTasks().withType(GenerateModuleMetadata.class).configureEach((task) -> task.setEnabled(false));
+		project.getTasks().withType(GenerateModuleMetadata.class).configureEach((task) -> task.getEnabled().set(false));
 	}
 
 	private void publishOptionalDependenciesInPom(Project project) {
@@ -168,7 +168,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 				project.getConfigurations().getByName("mavenRepository"));
 		repositoryContents.attributes((attributes) -> attributes.attribute(DocsType.DOCS_TYPE_ATTRIBUTE,
 				project.getObjects().named(DocsType.class, "maven-repository")));
-		repositoryContents.setCanBeConsumed(false);
+		repositoryContents.getCanBeConsumed().set(false);
 		TaskProvider<ResolvedConfigurationMavenRepository> populateMavenRepository = project.getTasks()
 			.register("populateResolvedDependenciesMavenRepository", ResolvedConfigurationMavenRepository.class,
 					(task) -> {
@@ -235,7 +235,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 
 	private TaskProvider<Sync> createSyncHelpMojoInputsTask(Project project, Provider<Directory> helpMojoDir) {
 		return project.getTasks().register("syncHelpMojoInputs", Sync.class, (task) -> {
-			task.setDestinationDir(helpMojoDir.get().getAsFile());
+			task.getDestinationDir().set(helpMojoDir.get().getAsFile());
 			File pomFile = new File(project.getProjectDir(), "src/maven/resources/pom.xml");
 			task.from(pomFile, (copy) -> replaceVersionPlaceholder(copy, project));
 		});
@@ -267,7 +267,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 	}
 
 	private SourceSet getMainSourceSet(Project project) {
-		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets();
+		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets().get();
 		return sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 	}
 
@@ -287,12 +287,12 @@ public class MavenPluginPlugin implements Plugin<Project> {
 	private TaskProvider<Sync> createSyncPluginDescriptorInputs(Project project, Provider<Directory> destination,
 			SourceSet sourceSet) {
 		return project.getTasks().register("syncPluginDescriptorInputs", Sync.class, (task) -> {
-			task.setDestinationDir(destination.get().getAsFile());
+			task.getDestinationDir().set(destination.get().getAsFile());
 			File pomFile = new File(project.getProjectDir(), "src/maven/resources/pom.xml");
 			task.from(pomFile, (copy) -> replaceVersionPlaceholder(copy, project));
 			task.from(sourceSet.getOutput().getClassesDirs(), (sync) -> sync.into("target/classes"));
 			task.from(sourceSet.getAllJava().getSrcDirs(), (sync) -> sync.into("src/main/java"));
-			task.getInputs().property("version", project.getVersion());
+			task.getInputs().property("version", project.getVersion().get());
 			task.dependsOn(sourceSet.getClassesTaskName());
 		});
 	}
@@ -334,7 +334,7 @@ public class MavenPluginPlugin implements Plugin<Project> {
 	}
 
 	private String replaceVersionPlaceholder(Project project, String input) {
-		return input.replace("{{version}}", project.getVersion().toString());
+		return input.replace("{{version}}", project.getVersion().get().toString());
 	}
 
 	private TaskProvider<ExtractVersionProperties> addExtractVersionPropertiesTask(Project project) {

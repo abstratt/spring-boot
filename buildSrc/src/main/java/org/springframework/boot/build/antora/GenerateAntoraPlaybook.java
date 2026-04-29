@@ -79,7 +79,7 @@ public abstract class GenerateAntoraPlaybook extends DefaultTask {
 		this.root = toRealPath(getProject().getRootDir().toPath());
 		this.antoraExtensions = getProject().getObjects().newInstance(AntoraExtensions.class, this.root);
 		this.asciidocExtensions = getProject().getObjects().newInstance(AsciidocExtensions.class);
-		this.version = getProject().getVersion().toString();
+		this.version = getProject().getVersion().get().toString();
 		this.playbookOutputDir = configurePlaybookOutputDir(getProject());
 		this.contentSource = getProject().getObjects().newInstance(ContentSource.class, this.root);
 		setGroup("Documentation");

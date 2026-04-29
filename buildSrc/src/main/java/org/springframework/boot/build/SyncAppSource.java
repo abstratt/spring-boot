@@ -39,7 +39,7 @@ public abstract class SyncAppSource extends DefaultTask {
 
 	@Inject
 	public SyncAppSource(FileSystemOperations fileSystemOperations) {
-		getPluginVersion().convention(getProject().provider(() -> getProject().getVersion().toString()));
+		getPluginVersion().convention(getProject().provider(() -> getProject().getVersion().get().toString()));
 		this.fileSystemOperations = fileSystemOperations;
 	}
 

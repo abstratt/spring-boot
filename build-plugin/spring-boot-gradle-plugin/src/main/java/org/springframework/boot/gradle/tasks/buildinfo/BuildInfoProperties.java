@@ -54,7 +54,7 @@ public abstract class BuildInfoProperties implements Serializable {
 	public BuildInfoProperties(Project project, SetProperty<String> excludes) {
 		this.excludes = excludes;
 		getGroup().convention(project.provider(() -> project.getGroup().toString()));
-		getVersion().convention(project.provider(() -> project.getVersion().toString()));
+		getVersion().convention(project.provider(() -> project.getVersion().get().toString()));
 		getArtifact()
 			.convention(project.provider(() -> project.findProperty("archivesBaseName")).map(Object::toString));
 		getName().convention(project.provider(project::getName));

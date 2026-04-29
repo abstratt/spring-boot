@@ -54,7 +54,7 @@ final class ApplicationPluginAction implements PluginApplicationAction {
 		DistributionContainer distributions = project.getExtensions().getByType(DistributionContainer.class);
 		Distribution distribution = distributions.create("boot");
 		distribution.getDistributionBaseName()
-			.convention((project.provider(() -> javaApplication.getApplicationName() + "-boot")));
+			.convention((project.provider(() -> javaApplication.getApplicationName().get() + "-boot")));
 		TaskProvider<CreateStartScripts> bootStartScripts = project.getTasks()
 			.register("bootStartScripts", CreateStartScripts.class,
 					(task) -> configureCreateStartScripts(project, javaApplication, distribution, task));
@@ -73,7 +73,7 @@ final class ApplicationPluginAction implements PluginApplicationAction {
 			String taskName) {
 		tasks.named(taskName, BootRun.class)
 			.configure(
-					(bootRun) -> bootRun.getJvmArguments().convention(javaApplication.getApplicationDefaultJvmArgs()));
+					(bootRun) -> bootRun.getJvmArguments().convention(javaApplication.getApplicationDefaultJvmArgs().get()));
 	}
 
 	private void configureCreateStartScripts(Project project, JavaApplication javaApplication,
@@ -87,7 +87,7 @@ final class ApplicationPluginAction implements PluginApplicationAction {
 		project.getConfigurations().all((configuration) -> {
 			if ("bootArchives".equals(configuration.getName())) {
 				distribution.getContents().with(artifactFilesToLibCopySpec(project, configuration));
-				createStartScripts.setClasspath(configuration.getArtifacts().getFiles());
+				createStartScripts.getClasspath().setFrom(configuration.getArtifacts().getFiles());
 			}
 		});
 		createStartScripts.getConventionMapping()

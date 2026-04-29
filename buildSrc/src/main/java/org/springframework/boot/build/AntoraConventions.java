@@ -107,16 +107,16 @@ public class AntoraConventions {
 		project.getPlugins().withType(JavaPlugin.class, (java) -> {
 			String runtimeClasspathConfigurationName = project.getExtensions()
 				.getByType(JavaPluginExtension.class)
-				.getSourceSets()
+				.getSourceSets().get()
 				.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
 				.getRuntimeClasspathConfigurationName();
 			Configuration javadocMacros = project.getConfigurations().create("javadocMacros", (configuration) -> {
 				configuration.extendsFrom(project.getConfigurations().getByName(runtimeClasspathConfigurationName));
 				configuration.setDescription(
 						"Dependencies referenced in javadoc macros. Extends from " + runtimeClasspathConfigurationName);
-				configuration.setCanBeResolved(true);
-				configuration.setCanBeDeclared(true);
-				configuration.setCanBeConsumed(false);
+				configuration.getCanBeResolved().set(true);
+				configuration.getCanBeDeclared().set(true);
+				configuration.getCanBeConsumed().set(false);
 			});
 			checkAntoraJavadocMacros.configure((macrosTask) -> macrosTask.setClasspath(javadocMacros));
 		});

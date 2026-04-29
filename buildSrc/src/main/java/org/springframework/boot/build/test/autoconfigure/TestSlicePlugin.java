@@ -54,7 +54,7 @@ public class TestSlicePlugin implements Plugin<Project> {
 				.register("generateTestSliceMetadata", GenerateTestSliceMetadata.class, (task) -> {
 					SourceSet mainSourceSet = target.getExtensions()
 						.getByType(JavaPluginExtension.class)
-						.getSourceSets()
+						.getSourceSets().get()
 						.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 					task.setSourceSet(mainSourceSet);
 					task.getOutputFile().set(target.getLayout().getBuildDirectory().file("test-slice-metadata.json"));

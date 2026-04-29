@@ -58,7 +58,7 @@ public class RepositoryTransformersExtension {
 		if (line.contains(REPOSITORIES_MARKER)) {
 			return transform(line, (repository, indent) -> {
 				String name = repository.getName();
-				URI url = repository.getUrl();
+				URI url = repository.getUrl().get()));
 				return "%s<ibiblio name=\"%s\" m2compatible=\"true\" root=\"%s\" />".formatted(indent, name, url);
 			});
 		}
@@ -66,7 +66,7 @@ public class RepositoryTransformersExtension {
 			Map<String, MavenCredential> hostCredentials = new LinkedHashMap<>();
 			getSpringRepositories().forEach((repository) -> {
 				if (repository.getName().startsWith("spring-commercial-")) {
-					String host = repository.getUrl().getHost();
+					String host = repository.getUrl().get().getHost();
 					hostCredentials.put(host,
 							new MavenCredential("${env.COMMERCIAL_REPO_USERNAME}", "${env.COMMERCIAL_REPO_PASSWORD"));
 				}
@@ -88,7 +88,7 @@ public class RepositoryTransformersExtension {
 		StringBuilder xml = new StringBuilder();
 		xml.append("%s<%s>%n".formatted(indent, rootTag));
 		xml.append("%s\t<id>%s</id>%n".formatted(indent, repository.getName()));
-		xml.append("%s\t<url>%s</url>%n".formatted(indent, repository.getUrl()));
+		xml.append("%s\t<url>%s</url>%n".formatted(indent, repository.getUrl().get()));
 		xml.append("%s\t<releases>%n".formatted(indent));
 		xml.append("%s\t\t<enabled>%s</enabled>%n".formatted(indent, !snapshots));
 		xml.append("%s\t</releases>%n".formatted(indent));

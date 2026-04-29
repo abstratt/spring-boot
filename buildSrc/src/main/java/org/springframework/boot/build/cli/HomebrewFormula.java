@@ -63,7 +63,7 @@ public abstract class HomebrewFormula extends DefaultTask {
 		MapProperty<String, Object> properties = getProperties();
 		properties.put("hash", getArchive().map((archive) -> sha256(archive.getAsFile())));
 		getProperties().put("repo", ArtifactRelease.forProject(project).getDownloadRepo());
-		getProperties().put("version", project.getVersion().toString());
+		getProperties().put("version", project.getVersion().get().toString());
 		this.buildType = BuildProperties.get(getProject()).buildType();
 	}
 

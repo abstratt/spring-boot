@@ -52,15 +52,15 @@ class ConsumableContentContribution extends ContentContribution {
 		}
 		Configuration configuration = createConfiguration(getName(),
 				"Configuration for %s Antora %s content artifacts.");
-		configuration.setCanBeConsumed(true);
-		configuration.setCanBeResolved(false);
+		configuration.getCanBeConsumed().set(true);
+		configuration.getCanBeResolved().set(false);
 		getProject().getArtifacts().add(configuration.getName(), producer);
 	}
 
 	void consumeFrom(String path) {
 		Configuration configuration = createConfiguration(getName(), "Configuration for %s Antora %s content.");
-		configuration.setCanBeConsumed(false);
-		configuration.setCanBeResolved(true);
+		configuration.getCanBeConsumed().set(false);
+		configuration.getCanBeResolved().set(true);
 		DependencyHandler dependencies = getProject().getDependencies();
 		dependencies.add(configuration.getName(),
 				getProject().provider(() -> projectDependency(path, configuration.getName())));
@@ -96,12 +96,12 @@ class ConsumableContentContribution extends ContentContribution {
 	private void addPublishedMavenArtifact(MavenPublication mavenPublication, TaskProvider<?> producer) {
 		if ("maven".equals(mavenPublication.getName())) {
 			String classifier = "%s-%s-content".formatted(getName(), getType());
-			mavenPublication.artifact(producer, (mavenArtifact) -> mavenArtifact.setClassifier(classifier));
+			mavenPublication.artifact(producer, (mavenArtifact) -> mavenArtifact.getClassifier().set(classifier));
 		}
 	}
 
 	private RegularFile getContentZipFile(Directory dir) {
-		Object version = getProject().getVersion();
+		Object version = getProject().getVersion().get();
 		return dir.file("spring-boot-docs-%s-%s-%s-content.zip".formatted(version, getName(), getType()));
 	}
 

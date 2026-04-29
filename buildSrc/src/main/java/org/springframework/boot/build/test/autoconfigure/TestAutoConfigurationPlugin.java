@@ -45,7 +45,7 @@ public class TestAutoConfigurationPlugin implements Plugin<Project> {
 				.register("checkAutoConfigureImports", CheckAutoConfigureImports.class, (task) -> {
 					SourceSet mainSourceSet = target.getExtensions()
 						.getByType(JavaPluginExtension.class)
-						.getSourceSets()
+						.getSourceSets().get()
 						.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 					task.setSource(mainSourceSet.getResources());
 					ConfigurableFileCollection classpath = target.files(mainSourceSet.getRuntimeClasspath(),

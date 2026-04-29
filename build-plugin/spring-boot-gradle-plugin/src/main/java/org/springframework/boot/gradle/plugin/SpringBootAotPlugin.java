@@ -79,7 +79,7 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 		PluginContainer plugins = project.getPlugins();
 		plugins.withType(JavaPlugin.class).all((javaPlugin) -> {
 			JavaPluginExtension javaPluginExtension = project.getExtensions().getByType(JavaPluginExtension.class);
-			SourceSetContainer sourceSets = javaPluginExtension.getSourceSets();
+			SourceSetContainer sourceSets = javaPluginExtension.getSourceSets().get();
 			SourceSet mainSourceSet = sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 			SourceSet aotSourceSet = configureSourceSet(project, AOT_SOURCE_SET_NAME, mainSourceSet);
 			SourceSet testSourceSet = sourceSets.getByName(SourceSet.TEST_SOURCE_SET_NAME);
@@ -93,7 +93,7 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 
 	private SourceSet configureSourceSet(Project project, String newSourceSetName, SourceSet existingSourceSet) {
 		JavaPluginExtension javaPluginExtension = project.getExtensions().getByType(JavaPluginExtension.class);
-		SourceSetContainer sourceSets = javaPluginExtension.getSourceSets();
+		SourceSetContainer sourceSets = javaPluginExtension.getSourceSets().get();
 		return sourceSets.create(newSourceSetName, (sourceSet) -> {
 			existingSourceSet.setRuntimeClasspath(existingSourceSet.getRuntimeClasspath().plus(sourceSet.getOutput()));
 			project.getConfigurations()
@@ -134,7 +134,7 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 				configureAotTask(project, aotSourceSet, task, resourcesOutput);
 				task.getApplicationMainClass()
 					.set(resolveMainClassName.flatMap(ResolveMainClassName::readMainClassName));
-				task.setClasspath(aotClasspath);
+				task.getClasspath().setFrom(aotClasspath);
 			});
 		aotSourceSet.getJava().srcDir(processAot.map(ProcessAot::getSourcesOutput));
 		aotSourceSet.getResources().srcDir(resourcesOutput);
@@ -168,11 +168,11 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 		Configuration base = project.getConfigurations()
 			.getByName(inputSourceSet.getRuntimeClasspathConfigurationName());
 		return project.getConfigurations().create(taskName + "Classpath", (classpath) -> {
-			classpath.setCanBeConsumed(false);
+			classpath.getCanBeConsumed().set(false);
 			if (!classpath.isCanBeResolved()) {
 				throw new IllegalStateException("Unexpected");
 			}
-			classpath.setCanBeResolved(true);
+			classpath.getCanBeResolved().set(true);
 			classpath.setDescription("Classpath of the " + taskName + " task.");
 			removeDevelopmentOnly(base.getExtendsFrom(), developmentOnlyConfigurationNames)
 				.forEach(classpath::extendsFrom);
@@ -214,8 +214,8 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 		TaskProvider<ProcessTestAot> processTestAot = project.getTasks()
 			.register(PROCESS_TEST_AOT_TASK_NAME, ProcessTestAot.class, (task) -> {
 				configureAotTask(project, aotTestSourceSet, task, resourcesOutput);
-				task.setClasspath(aotClasspath);
-				task.setClasspathRoots(testSourceSet.getOutput());
+				task.getClasspath().setFrom(aotClasspath);
+				task.getClasspathRoots().setFrom(testSourceSet.getOutput());
 			});
 		aotTestSourceSet.getJava().srcDir(processTestAot.map(ProcessTestAot::getSourcesOutput));
 		aotTestSourceSet.getResources().srcDir(resourcesOutput);
@@ -246,7 +246,7 @@ public class SpringBootAotPlugin implements Plugin<Project> {
 
 	private void repairKotlinPluginDamage(Project project, String sourceSetName) {
 		JavaPluginExtension javaPluginExtension = project.getExtensions().getByType(JavaPluginExtension.class);
-		SourceSetContainer sourceSets = javaPluginExtension.getSourceSets();
+		SourceSetContainer sourceSets = javaPluginExtension.getSourceSets().get();
 		Configuration compileClasspath = project.getConfigurations()
 			.getByName(sourceSets.getByName(sourceSetName).getCompileClasspathConfigurationName());
 		configureJavaRuntimeUsageAttribute(project, compileClasspath.getAttributes());

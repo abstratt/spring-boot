@@ -51,7 +51,7 @@ public final class ArtifactRelease {
 	}
 
 	public static ArtifactRelease forProject(Project project) {
-		return forVersion(project.getVersion().toString());
+		return forVersion(project.getVersion().get().toString());
 	}
 
 	public static ArtifactRelease forVersion(String version) {

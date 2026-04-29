@@ -41,12 +41,12 @@ public class OptionalDependenciesPlugin implements Plugin<Project> {
 	@Override
 	public void apply(Project project) {
 		Configuration optional = project.getConfigurations().create("optional");
-		optional.setCanBeConsumed(true);
-		optional.setCanBeResolved(false);
+		optional.getCanBeConsumed().set(true);
+		optional.getCanBeResolved().set(false);
 		project.getPlugins().withType(JavaPlugin.class, (javaPlugin) -> {
 			SourceSetContainer sourceSets = project.getExtensions()
 				.getByType(JavaPluginExtension.class)
-				.getSourceSets();
+				.getSourceSets().get();
 			sourceSets.all((sourceSet) -> {
 				project.getConfigurations()
 					.getByName(sourceSet.getCompileClasspathConfigurationName())

@@ -68,7 +68,7 @@ class MavenPublishingConventions {
 			PublishingExtension publishing = project.getExtensions().getByType(PublishingExtension.class);
 			if (project.hasProperty("deploymentRepository")) {
 				publishing.getRepositories().maven((mavenRepository) -> {
-					mavenRepository.setUrl(project.property("deploymentRepository"));
+					mavenRepository.getUrl().set(project.property("deploymentRepository"));
 					mavenRepository.setName("deployment");
 				});
 			}

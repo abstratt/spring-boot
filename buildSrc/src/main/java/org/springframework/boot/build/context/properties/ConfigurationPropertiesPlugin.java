@@ -92,17 +92,17 @@ public class ConfigurationPropertiesPlugin implements Plugin<Project> {
 	private void disableIncrementalCompilation(Project project) {
 		SourceSet mainSourceSet = project.getExtensions()
 			.getByType(JavaPluginExtension.class)
-			.getSourceSets()
+			.getSourceSets().get()
 			.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 		project.getTasks()
 			.named(mainSourceSet.getCompileJavaTaskName(), JavaCompile.class)
-			.configure((compileJava) -> compileJava.getOptions().setIncremental(false));
+			.configure((compileJava) -> compileJava.getOptions().getIncremental().set(false));
 	}
 
 	private void addMetadataArtifact(Project project) {
 		SourceSet mainSourceSet = project.getExtensions()
 			.getByType(JavaPluginExtension.class)
-			.getSourceSets()
+			.getSourceSets().get()
 			.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 		project.getConfigurations()
 			.consumable(CONFIGURATION_PROPERTIES_METADATA_CONFIGURATION_NAME, (configuration) -> {
@@ -132,7 +132,7 @@ public class ConfigurationPropertiesPlugin implements Plugin<Project> {
 			.withPropertyName("processed resources");
 		SourceSet mainSourceSet = project.getExtensions()
 			.getByType(JavaPluginExtension.class)
-			.getSourceSets()
+			.getSourceSets().get()
 			.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 		compileJava.getOptions()
 			.getCompilerArgs()
@@ -152,7 +152,7 @@ public class ConfigurationPropertiesPlugin implements Plugin<Project> {
 		checkConfigurationMetadata.configure((check) -> {
 			SourceSet mainSourceSet = project.getExtensions()
 				.getByType(JavaPluginExtension.class)
-				.getSourceSets()
+				.getSourceSets().get()
 				.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 			check.setSource(mainSourceSet.getResources());
 			check.include("META-INF/additional-spring-configuration-metadata.json");
@@ -172,7 +172,7 @@ public class ConfigurationPropertiesPlugin implements Plugin<Project> {
 		checkConfigurationMetadata.configure((check) -> {
 			SourceSet mainSourceSet = project.getExtensions()
 				.getByType(JavaPluginExtension.class)
-				.getSourceSets()
+				.getSourceSets().get()
 				.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 			Provider<RegularFile> metadataLocation = project.getTasks()
 				.named(mainSourceSet.getCompileJavaTaskName(), JavaCompile.class)

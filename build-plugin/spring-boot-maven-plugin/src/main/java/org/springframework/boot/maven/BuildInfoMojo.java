@@ -135,7 +135,7 @@ public class BuildInfoMojo extends AbstractMojo {
 	private ProjectDetails getProjectDetails() {
 		String group = getIfNotExcluded("group", this.project.getGroupId());
 		String artifact = getIfNotExcluded("artifact", this.project.getArtifactId());
-		String version = getIfNotExcluded("version", this.project.getVersion());
+		String version = getIfNotExcluded("version", this.project.getVersion().get());
 		String name = getIfNotExcluded("name", this.project.getName());
 		Instant time = getIfNotExcluded("time", getBuildTime());
 		Map<String, String> additionalProperties = applyExclusions(this.additionalProperties);

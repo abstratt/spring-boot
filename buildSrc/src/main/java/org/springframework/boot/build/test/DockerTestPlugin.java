@@ -82,7 +82,7 @@ public class DockerTestPlugin implements Plugin<Project> {
 	}
 
 	private SourceSet createSourceSet(Project project) {
-		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets();
+		SourceSetContainer sourceSets = project.getExtensions().getByType(JavaPluginExtension.class).getSourceSets().get();
 		SourceSet dockerTestSourceSet = sourceSets.create(DOCKER_TEST_SOURCE_SET_NAME);
 		SourceSet main = sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME);
 		SourceSet test = sourceSets.getByName(SourceSet.TEST_SOURCE_SET_NAME);
@@ -110,8 +110,8 @@ public class DockerTestPlugin implements Plugin<Project> {
 			task.usesService(buildService);
 			task.setGroup(LifecycleBasePlugin.VERIFICATION_GROUP);
 			task.setDescription("Runs Docker-based tests.");
-			task.setTestClassesDirs(dockerTestSourceSet.getOutput().getClassesDirs());
-			task.setClasspath(dockerTestSourceSet.getRuntimeClasspath());
+			task.getTestClassesDirs().setFrom(dockerTestSourceSet.getOutput().getClassesDirs());
+			task.getClasspath().setFrom(dockerTestSourceSet.getRuntimeClasspath());
 			task.shouldRunAfter(JavaPlugin.TEST_TASK_NAME);
 		});
 	}

@@ -88,7 +88,7 @@ public abstract class BootBuildImage extends DefaultTask {
 		Project project = getProject();
 		Property<String> projectVersion = project.getObjects()
 			.property(String.class)
-			.convention(project.provider(() -> project.getVersion().toString()));
+			.convention(project.provider(() -> project.getVersion().get().toString()));
 		getImageName().convention(project.provider(() -> {
 			ImageName imageName = ImageName.of(this.projectName);
 			if ("unspecified".equals(projectVersion.get())) {
