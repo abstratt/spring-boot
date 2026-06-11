@@ -80,7 +80,8 @@ final class MavenMetadataVersionResolver implements VersionResolver {
 
 	private Set<String> resolveVersions(String groupId, String artifactId, MavenArtifactRepository repository) {
 		Set<String> versions = new HashSet<>();
-		// MavenArtifactRepository.getUrl() is now a Property<URI>; resolve it for the URI-based builder
+		// MavenArtifactRepository.getUrl() is now a Property<URI>; resolve it for the
+		// URI-based builder
 		URI url = UriComponentsBuilder.fromUri(repository.getUrl().get())
 			.pathSegment(groupId.replace('.', '/'), artifactId, "maven-metadata.xml")
 			.build()
