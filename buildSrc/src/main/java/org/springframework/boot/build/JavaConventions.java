@@ -288,7 +288,7 @@ class JavaConventions {
 
 	private void configureSpringJavaFormat(Project project) {
 		project.getPlugins().apply(SpringJavaFormatPlugin.class);
-		project.getTasks().withType(Format.class, (Format) -> Format.getEncoding().set("UTF-8"));
+		project.getTasks().withType(Format.class, (Format) -> Format.setEncoding("UTF-8"));
 		project.getPlugins().apply(CheckstylePlugin.class);
 		CheckstyleExtension checkstyle = project.getExtensions().getByType(CheckstyleExtension.class);
 		String checkstyleToolVersion = (String) project.findProperty("checkstyleToolVersion");
@@ -296,9 +296,8 @@ class JavaConventions {
 		checkstyle.getConfigDirectory().set(project.getRootProject().file("config/checkstyle"));
 		String version = SpringJavaFormatPlugin.class.getPackage().getImplementationVersion();
 		DependencySet checkstyleDependencies = project.getConfigurations().getByName("checkstyle").getDependencies();
-		checkstyleDependencies
-			.add(project.getDependencies()
-				.create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion().get()));
+		checkstyleDependencies.add(project.getDependencies()
+			.create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion().get()));
 		checkstyleDependencies
 			.add(project.getDependencies().create("io.spring.javaformat:spring-javaformat-checkstyle:" + version));
 		project.getTasks().withType(CheckFormat.class, this::excludeGeneratedSources);
@@ -370,14 +369,14 @@ class JavaConventions {
 				TaskProvider<Task> check = project.getTasks().named(JavaBasePlugin.CHECK_TASK_NAME);
 				TaskProvider<CheckAotFactories> checkAotFactories = project.getTasks()
 					.register("checkAotFactories", CheckAotFactories.class, (task) -> {
-						task.getSource().set(main.getResources());
+						task.setSource(main.getResources());
 						task.setClasspath(main.getOutput().getClassesDirs());
 						task.setDescription("Checks the META-INF/spring/aot.factories file of the main source set.");
 					});
 				check.configure((task) -> task.dependsOn(checkAotFactories));
 				TaskProvider<CheckSpringFactories> checkSpringFactories = project.getTasks()
 					.register("checkSpringFactories", CheckSpringFactories.class, (task) -> {
-						task.getSource().set(main.getResources());
+						task.setSource(main.getResources());
 						task.setClasspath(main.getOutput().getClassesDirs());
 						task.setDescription("Checks the META-INF/spring.factories file of the main source set.");
 					});
