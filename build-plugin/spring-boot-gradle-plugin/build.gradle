@@ -122,7 +122,13 @@ javadoc {
 		splitIndex = true
 		use = true
 		windowTitle = "Spring Boot Gradle Plugin ${project.version} API"
-		links "https://docs.gradle.org/$gradle.gradleVersion/javadoc"
+		// The Gradle API javadoc link is skipped when building against an unreleased
+		// preview/snapshot distribution (e.g. the Provider API preview), whose javadoc
+		// is not published at docs.gradle.org and would fail the javadoc task with a
+		// FileNotFoundException for package-list. Released versions still get the link.
+		if (!gradle.gradleVersion.contains("+")) {
+			links "https://docs.gradle.org/$gradle.gradleVersion/javadoc"
+		}
 		links "https://docs.oracle.com/en/java/javase/17/docs/api"
 	}
 }
