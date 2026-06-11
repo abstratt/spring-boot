@@ -54,7 +54,8 @@ final class ApplicationPluginAction implements PluginApplicationAction {
 		DistributionContainer distributions = project.getExtensions().getByType(DistributionContainer.class);
 		Distribution distribution = distributions.create("boot");
 		distribution.getDistributionBaseName()
-			.convention((project.provider(() -> javaApplication.getApplicationName() + "-boot")));
+			// getApplicationName() now returns Property<String>; resolve with get() for string concatenation
+			.convention((project.provider(() -> javaApplication.getApplicationName().get() + "-boot")));
 		TaskProvider<CreateStartScripts> bootStartScripts = project.getTasks()
 			.register("bootStartScripts", CreateStartScripts.class,
 					(task) -> configureCreateStartScripts(project, javaApplication, distribution, task));

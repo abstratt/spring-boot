@@ -80,7 +80,8 @@ final class MavenMetadataVersionResolver implements VersionResolver {
 
 	private Set<String> resolveVersions(String groupId, String artifactId, MavenArtifactRepository repository) {
 		Set<String> versions = new HashSet<>();
-		URI url = UriComponentsBuilder.fromUri(repository.getUrl())
+		// MavenArtifactRepository.getUrl() is now a Property<URI>; resolve it for the URI-based builder
+		URI url = UriComponentsBuilder.fromUri(repository.getUrl().get())
 			.pathSegment(groupId.replace('.', '/'), artifactId, "maven-metadata.xml")
 			.build()
 			.toUri();
@@ -132,7 +133,7 @@ final class MavenMetadataVersionResolver implements VersionResolver {
 				return passwordCredentials;
 			}
 			throw new IllegalStateException("Repository '%s (%s)' has credentials '%s' that are not PasswordCredentials"
-				.formatted(repository.getName(), repository.getUrl(), credentials));
+				.formatted(repository.getName(), repository.getUrl().get(), credentials));
 		}
 		return null;
 	}

@@ -17,7 +17,6 @@
 package org.springframework.boot.gradle.plugin;
 
 import java.io.File;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Callable;
 
@@ -35,6 +34,7 @@ import org.gradle.api.plugins.ExtensionContainer;
 import org.gradle.api.plugins.JavaApplication;
 import org.gradle.api.plugins.JavaPlugin;
 import org.gradle.api.plugins.JavaPluginExtension;
+import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.Provider;
 import org.gradle.api.provider.ProviderFactory;
 import org.gradle.api.tasks.SourceSet;
@@ -249,15 +249,17 @@ final class JavaPluginAction implements PluginApplicationAction {
 	}
 
 	private void configureUtf8Encoding(JavaCompile compile) {
-		if (compile.getOptions().getEncoding() == null) {
-			compile.getOptions().setEncoding("UTF-8");
+		// CompileOptions.encoding is now a Property<String>; resolve before null-check and set lazily
+		if (compile.getOptions().getEncoding().getOrNull() == null) {
+			compile.getOptions().getEncoding().set("UTF-8");
 		}
 	}
 
 	private void configureParametersCompilerArg(Project project) {
 		project.getTasks().withType(JavaCompile.class).configureEach((compile) -> {
-			List<String> compilerArgs = compile.getOptions().getCompilerArgs();
-			if (!compilerArgs.contains(PARAMETERS_COMPILER_ARG)) {
+			// CompileOptions.compilerArgs is now a ListProperty<String>; read lazily and append via the property
+			ListProperty<String> compilerArgs = compile.getOptions().getCompilerArgs();
+			if (!compilerArgs.get().contains(PARAMETERS_COMPILER_ARG)) {
 				compilerArgs.add(PARAMETERS_COMPILER_ARG);
 			}
 		});
