@@ -82,7 +82,7 @@ class SpringRepositoriesExtensionTests {
 		extension.mavenRepositories();
 		assertThat(this.repositories).hasSize(1);
 		verify(this.repositories.get(0)).setName("spring-oss-snapshot");
-		verify(this.repositories.get(0)).setUrl("https://repo.spring.io/snapshot");
+		verify(this.repositories.get(0)).getUrl().set("https://repo.spring.io/snapshot");
 		verify(this.mavenContent.get(0)).snapshotsOnly();
 	}
 
@@ -93,13 +93,13 @@ class SpringRepositoriesExtensionTests {
 		assertThat(this.repositories).hasSize(3);
 		verify(this.repositories.get(0)).setName("spring-commercial-release");
 		verify(this.repositories.get(0))
-			.setUrl("https://usw1.packages.broadcom.com/spring-enterprise-maven-prod-local");
+			.getUrl().set("https://usw1.packages.broadcom.com/spring-enterprise-maven-prod-local");
 		verify(this.mavenContent.get(0)).releasesOnly();
 		verify(this.repositories.get(1)).setName("spring-commercial-snapshot");
-		verify(this.repositories.get(1)).setUrl("https://usw1.packages.broadcom.com/spring-enterprise-maven-dev-local");
+		verify(this.repositories.get(1)).getUrl().set("https://usw1.packages.broadcom.com/spring-enterprise-maven-dev-local");
 		verify(this.mavenContent.get(1)).snapshotsOnly();
 		verify(this.repositories.get(2)).setName("spring-oss-snapshot");
-		verify(this.repositories.get(2)).setUrl("https://repo.spring.io/snapshot");
+		verify(this.repositories.get(2)).getUrl().set("https://repo.spring.io/snapshot");
 		verify(this.mavenContent.get(2)).snapshotsOnly();
 	}
 
@@ -117,7 +117,7 @@ class SpringRepositoriesExtensionTests {
 		assertThat(this.repositories).hasSize(1);
 		verify(this.repositories.get(0)).setName("spring-commercial-release");
 		verify(this.repositories.get(0))
-			.setUrl("https://usw1.packages.broadcom.com/spring-enterprise-maven-prod-local");
+			.getUrl().set("https://usw1.packages.broadcom.com/spring-enterprise-maven-prod-local");
 		verify(this.mavenContent.get(0)).releasesOnly();
 	}
 
@@ -135,7 +135,7 @@ class SpringRepositoriesExtensionTests {
 		assertThat(this.repositories).hasSize(1);
 		verify(this.repositories.get(0)).setName("spring-commercial-release");
 		verify(this.repositories.get(0))
-			.setUrl("https://usw1.packages.broadcom.com/spring-enterprise-maven-prod-local");
+			.getUrl().set("https://usw1.packages.broadcom.com/spring-enterprise-maven-prod-local");
 		verify(this.mavenContent.get(0)).releasesOnly();
 	}
 
@@ -173,8 +173,8 @@ class SpringRepositoriesExtensionTests {
 		SpringRepositoriesExtension extension = createExtension("0.0.0-SNAPSHOT", "commercial", environment::get);
 		extension.mavenRepositories();
 		assertThat(this.repositories).hasSize(3);
-		verify(this.repositories.get(0)).setUrl("curl");
-		verify(this.repositories.get(1)).setUrl("surl");
+		verify(this.repositories.get(0)).getUrl().set("curl");
+		verify(this.repositories.get(1)).getUrl().set("surl");
 		assertThat(this.credentials).hasSize(2);
 		verify(this.credentials.get(0)).setUsername("cuser");
 		verify(this.credentials.get(0)).setPassword("cpass");
@@ -191,8 +191,8 @@ class SpringRepositoriesExtensionTests {
 		SpringRepositoriesExtension extension = createExtension("0.0.0-SNAPSHOT", "commercial", environment::get);
 		extension.mavenRepositories();
 		assertThat(this.repositories).hasSize(3);
-		verify(this.repositories.get(0)).setUrl("url");
-		verify(this.repositories.get(1)).setUrl("url");
+		verify(this.repositories.get(0)).getUrl().set("url");
+		verify(this.repositories.get(1)).getUrl().set("url");
 		assertThat(this.credentials).hasSize(2);
 		verify(this.credentials.get(0)).setUsername("user");
 		verify(this.credentials.get(0)).setPassword("pass");

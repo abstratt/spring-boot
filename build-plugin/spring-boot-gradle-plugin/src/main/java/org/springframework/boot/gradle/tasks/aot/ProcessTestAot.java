@@ -90,7 +90,8 @@ public abstract class ProcessTestAot extends AbstractAot {
 			.map(File::getAbsolutePath)
 			.collect(Collectors.joining(File.pathSeparator)));
 		args.addAll(processorArgs());
-		setArgs(args);
+		// JavaExec.setArgs(List) was removed; set the ListProperty instead.
+		getArgs().set(args);
 		super.exec();
 	}
 

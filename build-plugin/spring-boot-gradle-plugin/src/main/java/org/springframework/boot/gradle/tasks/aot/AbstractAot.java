@@ -106,7 +106,8 @@ public abstract class AbstractAot extends JavaExec {
 		args.add(getClassesOutput().getAsFile().get().getAbsolutePath());
 		args.add(getGroupId().get());
 		args.add(getArtifactId().get());
-		args.addAll(super.getArgs());
+		// JavaExec.getArgs() is now a ListProperty<String>; resolve with get() before copying.
+		args.addAll(super.getArgs().get());
 		return args;
 	}
 
