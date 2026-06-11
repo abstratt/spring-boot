@@ -265,7 +265,9 @@ class JavaConventions {
 			compile.doFirst((task) -> assertCompatible(compile));
 			compile.getOptions().setEncoding("UTF-8");
 			compile.getOptions().getRelease().set(RUNTIME_JAVA_VERSION);
-			Set<String> args = new LinkedHashSet<>(compile.getOptions().getCompilerArgs());
+			// CompileOptions.compilerArgs is now a ListProperty; resolve it to a List
+			// before copying
+			Set<String> args = new LinkedHashSet<>(compile.getOptions().getCompilerArgs().get());
 			args.addAll(List.of("-parameters", "-Werror", "-Xlint:unchecked", "-Xlint:deprecation", "-Xlint:rawtypes",
 					"-Xlint:varargs"));
 			compile.getOptions().setCompilerArgs(new ArrayList<>(args));
@@ -296,8 +298,10 @@ class JavaConventions {
 		checkstyle.getConfigDirectory().set(project.getRootProject().file("config/checkstyle"));
 		String version = SpringJavaFormatPlugin.class.getPackage().getImplementationVersion();
 		DependencySet checkstyleDependencies = project.getConfigurations().getByName("checkstyle").getDependencies();
-		checkstyleDependencies
-			.add(project.getDependencies().create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion()));
+		checkstyleDependencies.add(project.getDependencies()
+			// CheckstyleExtension.toolVersion is now a Property<String>; resolve before
+			// concatenating
+			.create("com.puppycrawl.tools:checkstyle:" + checkstyle.getToolVersion().get()));
 		checkstyleDependencies
 			.add(project.getDependencies().create("io.spring.javaformat:spring-javaformat-checkstyle:" + version));
 		project.getTasks().withType(CheckFormat.class, this::excludeGeneratedSources);

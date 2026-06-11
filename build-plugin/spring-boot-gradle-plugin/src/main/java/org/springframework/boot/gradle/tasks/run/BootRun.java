@@ -65,7 +65,8 @@ public abstract class BootRun extends JavaExec {
 	@Override
 	public void exec() {
 		if (getOptimizedLaunch().get()) {
-			setJvmArgs(getJvmArgs());
+			// JavaExec.getJvmArgs() now returns ListProperty<String>; resolve before passing to setJvmArgs(List)
+			setJvmArgs(getJvmArgs().get());
 			jvmArgs("-XX:TieredStopAtLevel=1");
 		}
 		if (System.console() != null) {

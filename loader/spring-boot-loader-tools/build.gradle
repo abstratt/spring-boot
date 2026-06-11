@@ -79,7 +79,8 @@ sourceSets {
 }
 
 tasks.named("compileJava") {
-	options.compilerArgs -= ['-Werror']
+	// Gradle 10: compilerArgs is a ListProperty; rebuild the list without '-Werror'
+	options.compilerArgs.set(options.compilerArgs.get() - ['-Werror'])
 }
 
 plugins.withType(EclipsePlugin) {
