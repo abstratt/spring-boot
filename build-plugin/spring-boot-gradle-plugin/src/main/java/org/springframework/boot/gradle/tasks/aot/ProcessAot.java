@@ -51,7 +51,8 @@ public abstract class ProcessAot extends AbstractAot {
 		List<String> args = new ArrayList<>();
 		args.add(getApplicationMainClass().get());
 		args.addAll(processorArgs());
-		setArgs(args);
+		// JavaExec.setArgs(List) was removed; set the ListProperty instead.
+		getArgs().set(args);
 		super.exec();
 	}
 

@@ -249,16 +249,18 @@ final class JavaPluginAction implements PluginApplicationAction {
 	}
 
 	private void configureUtf8Encoding(JavaCompile compile) {
-		if (compile.getOptions().getEncoding() == null) {
-			compile.getOptions().setEncoding("UTF-8");
+		// CompileOptions.encoding is now a Property<String>; resolve via getOrNull() and set lazily.
+		if (compile.getOptions().getEncoding().getOrNull() == null) {
+			compile.getOptions().getEncoding().set("UTF-8");
 		}
 	}
 
 	private void configureParametersCompilerArg(Project project) {
 		project.getTasks().withType(JavaCompile.class).configureEach((compile) -> {
-			List<String> compilerArgs = compile.getOptions().getCompilerArgs();
+			// CompileOptions.compilerArgs is now a ListProperty<String>; read with get() and append with add().
+			List<String> compilerArgs = compile.getOptions().getCompilerArgs().get();
 			if (!compilerArgs.contains(PARAMETERS_COMPILER_ARG)) {
-				compilerArgs.add(PARAMETERS_COMPILER_ARG);
+				compile.getOptions().getCompilerArgs().add(PARAMETERS_COMPILER_ARG);
 			}
 		});
 	}
@@ -366,6 +368,7 @@ final class JavaPluginAction implements PluginApplicationAction {
 		}
 
 		private void configureAdditionalMetadataLocations(JavaCompile compile) {
+			// CompileOptions.compilerArgs is now a ListProperty<String>; add() on the property appends lazily.
 			compile.getOptions()
 				.getCompilerArgs()
 				.add("-Aorg.springframework.boot.configurationprocessor.additionalMetadataLocations="

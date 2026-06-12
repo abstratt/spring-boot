@@ -24,7 +24,7 @@ springBoot {
 }
 
 tasks.withType(JavaCompile) {
-	options.compilerArgs << '-Xlint:all'
+	options.compilerArgs.add('-Xlint:all')
 }
 
 gradle.taskGraph.whenReady {

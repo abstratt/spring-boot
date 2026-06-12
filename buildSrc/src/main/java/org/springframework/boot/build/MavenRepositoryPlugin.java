@@ -62,7 +62,7 @@ public class MavenRepositoryPlugin implements Plugin<Project> {
 		File repositoryLocation = project.getLayout().getBuildDirectory().dir("maven-repository").get().getAsFile();
 		publishing.getRepositories().maven((mavenRepository) -> {
 			mavenRepository.setName("project");
-			mavenRepository.setUrl(repositoryLocation.toURI());
+			mavenRepository.getUrl().set(repositoryLocation.toURI());
 		});
 		project.getTasks()
 			.matching((task) -> task.getName().equals(PUBLISH_TO_PROJECT_REPOSITORY_TASK_NAME))
